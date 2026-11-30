@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banners.com Scope Review · EmberTribe</title>
+<style>
+  @font-face { font-family:"Quatro"; src:url("../fonts/Quatro_Reg.otf") format("opentype");      font-weight:400; font-display:swap; }
+  @font-face { font-family:"Quatro"; src:url("../fonts/Quatro_SemiBold.otf") format("opentype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Quatro"; src:url("../fonts/Quatro_Bold.otf") format("opentype");     font-weight:700; font-display:swap; }
+
+  :root {
+    --et-red:#FF333C; --et-red-deep:#E62831; --et-black:#000000; --et-honey:#FFB000; --et-white:#FFFFFF;
+    --client-accent:#1F5FAE; --client-accent-soft:#e8f0fa;
+    --ink-700:#303030; --ink-600:#474747; --ink-500:#6b6b6b; --ink-300:#c4c4c4; --ink-200:#DFDFDF;
+    --ink-100:#efefef; --ink-50:#f7f7f7;
+    --surface:#FFFFFF; --subtle:#f7f7f7; --border:#e7e7e7;
+    --good:#2FC171; --warn:#FFB000; --bad:#FF333C;
+    --sidebar:264px; --maxw:860px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:"Quatro","Calibri","Segoe UI",system-ui,sans-serif; color:var(--ink-700);
+         background:var(--surface); -webkit-font-smoothing:antialiased; line-height:1.6; }
+  a { color:var(--et-red); text-decoration:none; word-break:break-word; } a:hover { color:var(--et-red-deep); }
+
+  .shell { display:grid; grid-template-columns:var(--sidebar) 1fr; }
+
+  aside { position:sticky; top:0; align-self:start; height:100vh; background:var(--et-red);
+          color:#fff; padding:30px 24px; display:flex; flex-direction:column; overflow-y:auto; }
+  aside .logo-chip { background:#fff; border-radius:10px; padding:10px 12px; display:inline-block; margin-bottom:14px; align-self:flex-start; }
+  aside .logo-chip img { height:30px; display:block; }
+  aside .doc-type { font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--et-black); margin-bottom:28px; }
+  aside nav { display:flex; flex-direction:column; gap:2px; }
+  aside nav a { color:rgba(255,255,255,0.8); font-size:13.5px; padding:8px 12px; border-radius:8px;
+                border-left:2px solid transparent; transition:all .15s; }
+  aside nav a:hover { color:#fff; background:rgba(0,0,0,0.12); }
+  aside nav a.active { color:#fff; font-weight:700; border-left-color:var(--et-black); background:rgba(0,0,0,0.16); }
+  aside .foot { margin-top:auto; padding-top:20px; font-size:11px; color:rgba(255,255,255,0.75); line-height:1.6; }
+
+  main { padding:0; min-width:0; }
+  .block { padding:64px 64px; border-bottom:1px solid var(--border); max-width:calc(var(--maxw) + 128px); }
+  .block > * { max-width:var(--maxw); }
+
+  .masthead { background:var(--surface); color:var(--et-black); max-width:none; padding:80px 64px; border-bottom:4px solid var(--et-red); }
+  .masthead .label { color:var(--et-red); }
+  .masthead .subtitle { color:var(--ink-500); max-width:760px; }
+  .masthead .meta { display:flex; gap:40px; flex-wrap:wrap; margin-top:32px; font-size:13px; color:var(--ink-500); }
+  .masthead .meta b { display:block; color:var(--et-black); font-weight:700; margin-top:3px; font-size:14.5px; }
+
+  .label { font-weight:700; font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--et-red); margin-bottom:14px; }
+  h1 { font-weight:700; font-size:50px; line-height:1.04; letter-spacing:-0.02em; margin-bottom:18px; color:var(--et-black); }
+  h2 { font-weight:700; font-size:31px; line-height:1.12; letter-spacing:-0.015em; margin-bottom:16px; color:var(--et-black); }
+  h3 { font-weight:700; font-size:19px; margin:30px 0 10px; color:var(--et-black); }
+  .subtitle { font-size:18px; line-height:1.55; color:var(--ink-500); }
+  p { font-size:16px; margin-bottom:14px; }
+  .lede { font-size:19px; line-height:1.55; color:var(--ink-600); margin-bottom:20px; }
+  ul.body { margin:0 0 16px 0; padding:0; list-style:none; }
+  ul.body li { font-size:16px; line-height:1.65; padding-left:22px; position:relative; margin-bottom:7px; }
+  ul.body li::before { content:"—"; position:absolute; left:0; color:var(--et-red); font-weight:700; }
+  .small { font-size:13px; color:var(--ink-500); }
+
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:10px 0 6px; }
+  .stat { background:var(--subtle); border-radius:14px; padding:20px; }
+  .stat .v { font-weight:700; font-size:32px; line-height:1; letter-spacing:-0.02em; color:var(--et-black); }
+  .stat .v.red{color:var(--et-red);} .stat .v.accent{color:var(--client-accent);} .stat .v.good{color:var(--good);}
+  .stat .k { font-size:12.5px; color:var(--ink-500); margin-top:8px; line-height:1.4; }
+
+  .callout { border-left:3px solid var(--et-red); background:#fff5f5; padding:16px 20px; border-radius:0 10px 10px 0; margin:18px 0; font-size:15px; line-height:1.6; }
+  .callout strong { color:var(--et-red-deep); }
+  .callout.info{border-color:var(--client-accent);background:var(--client-accent-soft);} .callout.info strong{color:var(--client-accent);}
+  .callout.good{border-color:var(--good);background:#e9f9f0;} .callout.good strong{color:#1f8a4c;}
+  .callout.warn{border-color:var(--warn);background:#fff8e8;} .callout.warn strong{color:#9a6a00;}
+
+  .pill { display:inline-block; padding:3px 10px; border-radius:20px; font-size:10.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; }
+  .pill.done{background:#e4f6ec;color:#1f8a4c;} .pill.open{background:#fff0d6;color:#a86a00;} .pill.gap{background:#ffe1e2;color:#c62828;}
+
+  .tablewrap { overflow-x:auto; margin:14px 0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; padding:10px 12px; font-weight:700; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:#fff; background:var(--et-black); }
+  td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+  tbody tr:last-child td { border-bottom:none; }
+  tbody tr:nth-child(even) td { background:var(--ink-50); }
+  tr.hl td { background:var(--client-accent-soft) !important; font-weight:700; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } .strong{font-weight:700;}
+  .up{color:#1f8a4c;font-weight:700;} .down{color:var(--bad);font-weight:700;} .dim{color:var(--ink-500);}
+
+  .step { border:1px solid var(--border); border-radius:14px; padding:20px 22px; margin:14px 0; }
+  .step .sh { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  .step .sn { width:30px; height:30px; flex:none; background:var(--et-red); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+  .step h3 { margin:0; }
+  .step p { margin:0; font-size:15px; color:var(--ink-600); }
+
+  /* Items still being confirmed before send. Remove the class once confirmed. */
+  .confirm { background:#fff2bf; outline:1px dashed #d99a00; border-radius:3px; padding:0 3px; }
+
+  .cta { background:var(--et-black); color:#fff; max-width:none; padding:60px 64px; }
+  .cta h2 { color:#fff; } .cta p { color:rgba(255,255,255,0.78); max-width:var(--maxw); }
+
+  @media (max-width:900px) {
+    .shell { grid-template-columns:1fr; }
+    aside { position:static; height:auto; padding:20px 16px; }
+    aside nav { flex-direction:row; flex-wrap:wrap; } aside .foot { display:none; }
+    .block, .masthead, .cta { padding:44px 16px; }
+    h1 { font-size:36px; } h2 { font-size:26px; }
+    .stats { grid-template-columns:repeat(2,1fr); }
+  }
+  @media print {
+    .shell { grid-template-columns:1fr; } aside { display:none; }
+    .block { border-bottom:none; }
+    .confirm { background:none; outline:none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside>
+    <span class="logo-chip"><img src="../images/embertribe-napkin-horizontal.png" alt="EmberTribe"></span>
+    <div class="doc-type">Scope review</div>
+    <nav id="toc"></nav>
+    <div class="foot">Prepared by EmberTribe for Banners.com<br>November 30, 2026</div>
+  </aside>
+
+  <main>
+    <section class="masthead" id="top">
+      <div class="label">Scope review · Banners.com</div>
+      <h1>What we promised,<br>what we delivered</h1>
+      <p class="subtitle">A line-by-line reconciliation of the 3-Month Traffic Recovery &amp; AI Visibility + Paid Media Management agreement, in the order of Zach's November 24 request. Where something is short, we say so and give you a date to finish it.</p>
+      <div class="meta">
+        <div>Prepared for<b>Zach McCleary, Cassie Skillings, Ryan McCleary</b></div>
+        <div>Term<b>Sep 2 – Dec 2, 2026</b></div>
+        <div>Review call<b>Tuesday, December 1</b></div>
+      </div>
+    </section>
+
+    <!-- ══ SUMMARY ══ -->
+    <section class="block" id="summary" data-nav="Summary">
+      <div class="label">Summary</div>
+      <h2>Where it stands</h2>
+      <p class="lede">Most of the scope is delivered and checked live. Two things fell short: the Reddit work and the monthly reporting we promised. Each one has a fix below, at no cost and whether or not we work together past December 2.</p>
+      <div class="stats">
+        <div class="stat"><div class="v good">80 / 120</div><div class="k">Articles delivered; final 40 topics sent for your sign-off</div></div>
+        <div class="stat"><div class="v good">73</div><div class="k">Articles live on banners.com, all 73 indexed by Google</div></div>
+        <div class="stat"><div class="v good">6 / 6</div><div class="k">Backlinks live; 5 of 6 at DA 50+</div></div>
+        <div class="stat"><div class="v accent">40% → 50%</div><div class="k">AI visibility across 20 buying prompts, pre-term average to Nov 25</div></div>
+      </div>
+
+      <div class="tablewrap"><table>
+        <thead><tr><th>Line item</th><th>Agreement</th><th>Status</th><th>What happens next</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Content</td><td>120 articles</td><td><span class="pill open">80 delivered</span></td><td>Final 40 topics sent Nov 25; writing starts on your sign-off</td></tr>
+          <tr><td class="strong">Backlinks</td><td>6 at DA 50+</td><td><span class="pill done">6 live</span></td><td>One came in at DA 41. We're adding a 7th DA 50+ link to /vinyl-banners at our cost</td></tr>
+          <tr><td class="strong">AEO / AI visibility</td><td>15 Reddit mentions + monthly report</td><td><span class="pill gap">Short</span></td><td>9 "best of" roundup placements (4 live, 5 in progress) and the AI visibility report in this document</td></tr>
+          <tr><td class="strong">Technical SEO</td><td>Audit, on-page fixes, reporting</td><td><span class="pill done">Month 1 delivered</span></td><td>Reporting is in this document; three guide items still open</td></tr>
+          <tr><td class="strong">Paid media</td><td>Management, tracking, creative</td><td><span class="pill done">Ongoing</span></td><td>Tracking mostly fixed since Nov 17; confirming against your order data</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="callout info"><strong>On the term:</strong> we'll go with December 2 as the end date. You're under no obligation to us past that date: no automatic renewal, no fees, no discussion of the notice window. Everything listed as owed in this document gets finished regardless.</div>
+    </section>
+
+    <!-- ══ TECHNICAL SEO ══ -->
+    <section class="block" id="seo" data-nav="Technical SEO">
+      <div class="label">Technical SEO</div>
+      <h2>Fixes, hours and reporting</h2>
+
+      <h3>What was delivered</h3>
+      <ul class="body">
+        <li><strong>Sep 17:</strong> full site crawl. It found 161 /c/ guides outside the sitemap and unlinked, 22 of them returning errors. Your team fixed the errors after we flagged them on Sep 21.</li>
+        <li><strong>Sep 21:</strong> keyword research and two content plans: a 58-page work plan for existing pages and the 120-article net-new plan.</li>
+        <li><strong>Sep 22:</strong> the <a href="https://client.embertribe.com/banners/seo-implementation-guide" target="_blank" rel="noopener">Month 1 SEO implementation guide</a> for your developers. It covers Core Web Vitals (C1–C4), crawl and indexing (T1–T4), and titles, metas, H1s and schema on the six priority pages. Several of the title, H1 and schema updates are live.</li>
+      </ul>
+
+      <h3>How the technical hours were used</h3>
+      <p>The technical scope was designed as Month 1 work. The September hours went into the crawl and /c/ audit, the implementation guide, and the title, meta, H1 and schema rewrites for the priority pages. October and November went into content, links and following the guide through with your team.</p>
+      <p>Three items from the guide are still open. They're the highest-value technical fixes left:</p>
+      <ul class="body">
+        <li><strong>Server response time (C1).</strong> It's the biggest remaining speed issue (see below).</li>
+        <li><strong>The 364 indexable URLs missing from sitemap.xml (T1).</strong> Since September the sitemap has grown from 1,204 to 1,232 URLs, so most are still missing.</li>
+        <li><strong>Competing pages on head terms (T4),</strong> so one page clearly ranks for "custom banners," "banner printing" and similar terms.</li>
+      </ul>
+
+      <h3>Core Web Vitals: Sep 22 baseline vs today</h3>
+      <p>Real-user Chrome data for the homepage, 28-day window, re-run November 25.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Metric (75th percentile)</th><th class="num">Mobile Sep 22</th><th class="num">Mobile Nov 25</th><th class="num">Desktop Sep 22</th><th class="num">Desktop Nov 25</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Largest Contentful Paint (load)</td><td class="num">4.38s</td><td class="num up">3.9s</td><td class="num">3.66s</td><td class="num up">2.8s</td></tr>
+          <tr><td class="strong">Cumulative Layout Shift</td><td class="num">0.09</td><td class="num up">0.06</td><td class="num">0.14</td><td class="num up">0.11</td></tr>
+          <tr><td class="strong">Interaction to Next Paint</td><td class="num">129ms</td><td class="num">144ms</td><td class="num">71ms</td><td class="num up">64ms</td></tr>
+          <tr><td class="strong">Time to First Byte (server)</td><td class="num">2.29s</td><td class="num down">2.6s</td><td class="num">1.96s</td><td class="num down">2.2s</td></tr>
+        </tbody>
+      </table></div>
+      <p>Search Console shows the same shift across the site. On mobile, about 530–650 URLs were rated "Poor" through early October. Around October 7–8 every one of them moved up to "Needs improvement" (671 URLs today, 0 poor).</p>
+      <div class="callout warn"><strong>What's left:</strong> load time and layout stability improved. Server response time didn't: it's still 2.2–2.6 seconds against the guide's target of under 0.8. That's the backend caching work in C1, and it's what stands between "needs improvement" and "good." We'd like to go through which guide items have shipped with your developer, so we can target what's left.</div>
+
+      <h3>Indexing and sitemaps (Search Console, Nov 24)</h3>
+      <ul class="body">
+        <li><strong>sitemap.xml:</strong> 1,232 URLs submitted, read Nov 24 with no errors.</li>
+        <li><strong>c/pseo-sitemap.xml:</strong> 159 submitted. Search Console still reports 0 indexed from this sitemap, which T2 (linking the /c/ library into the site) is meant to fix.</li>
+        <li><strong>Our articles:</strong> all 73 live articles checked individually. All are "Submitted and indexed" (see Content).</li>
+      </ul>
+
+      <h3>Priority-page CTR</h3>
+      <p>12-month average to Sep 21, compared with the last 28 days (Oct 26 – Nov 22).</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Page</th><th class="num">CTR before</th><th class="num">CTR now</th><th class="num">Avg position before</th><th class="num">Now</th></tr></thead>
+        <tbody>
+          <tr><td>/vinyl-banners</td><td class="num">0.27%</td><td class="num">0.28%</td><td class="num">19.1</td><td class="num down">23.5</td></tr>
+          <tr><td>/outdoor-banners</td><td class="num">0.42%</td><td class="num up">0.66%</td><td class="num">14.6</td><td class="num">14.6</td></tr>
+          <tr><td>/mesh-banners</td><td class="num">0.19%</td><td class="num up">0.67%</td><td class="num">10.8</td><td class="num">12.3</td></tr>
+          <tr><td>/large-vinyl-banners</td><td class="num">0.45%</td><td class="num">0.35%</td><td class="num">16.1</td><td class="num up">11.3</td></tr>
+          <tr><td>/fabric-banners</td><td class="num">0.11%</td><td class="num up">0.26%</td><td class="num">11.0</td><td class="num down">16.0</td></tr>
+          <tr><td>/yard-signs</td><td class="num">0.32%</td><td class="num down">0.17%</td><td class="num">20.5</td><td class="num">20.9</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">CTR rose on 4 of 6 pages. Part of that is seasonal: fall impressions drop, which lifts CTR on its own.</p>
+
+      <div class="callout"><strong>What we owe you:</strong> the guide said we'd re-pull these numbers monthly, and we didn't send them in October or November. This section is that reporting. From here, it goes out monthly for as long as we're working together.</div>
+    </section>
+
+    <!-- ══ CONTENT ══ -->
+    <section class="block" id="content" data-nav="Content">
+      <div class="label">Content</div>
+      <h2>80 delivered, 40 to go</h2>
+      <p>All 80 went through your team's review. At Cassie's request on Sep 28, your team publishes them.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Batch</th><th>Articles</th><th>Sent for review</th><th>Live on banners.com</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>1–10</td><td>Sep 25</td><td>Oct 2</td></tr>
+          <tr><td>2</td><td>11–20</td><td>Oct 1</td><td>Oct 7</td></tr>
+          <tr><td>3</td><td>21–30</td><td>Oct 5</td><td>Oct 7</td></tr>
+          <tr><td>4</td><td>31–40</td><td>Oct 8</td><td>Oct 14</td></tr>
+          <tr><td>5</td><td>41–50</td><td>Oct 19</td><td>Oct 23</td></tr>
+          <tr><td>6</td><td>51–60</td><td>Oct 19</td><td>Oct 27 (all but #57, PVC Signage, on hold at your request)</td></tr>
+          <tr><td>7–8</td><td>61–80</td><td>Nov 5 (final Nov 19)</td><td>All 20 live (confirmed Nov 24)</td></tr>
+          <tr class="hl"><td>9–12</td><td>81–120</td><td>Topics sent Nov 25</td><td>After your sign-off and review</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>The remaining 40</h3>
+      <p>On November 19 we asked whether there were products or topics you wanted the Month 3 articles to focus on. We hadn't heard back, so we're going ahead with the planned topics, chosen by search volume, how realistic it is to rank, and whether you have a product page that sells what the article covers. On November 25 Alex sent you the 40 topics: postcards, posters, business cards, custom wallpaper and 16 more, about 196,000 searches a month, mostly low difficulty. They cover products that don't have articles yet. As soon as you sign off, or tell us what to swap, we'll write and deliver all 40. That's at no cost, whether it lands before or after December 2, and edits are included.</p>
+
+      <h3>Are they indexed?</h3>
+      <p>Yes. We checked each URL in Google Search Console on November 24.</p>
+      <div class="stats">
+        <div class="stat"><div class="v good">73 / 73</div><div class="k">Live articles indexed by Google</div></div>
+        <div class="stat"><div class="v">35,368</div><div class="k">Search impressions, Oct 1 – Nov 22</div></div>
+        <div class="stat"><div class="v">6.9</div><div class="k">Median Google position</div></div>
+        <div class="stat"><div class="v">48 of 59</div><div class="k">Articles with data that rank in the top 10</div></div>
+      </div>
+      <p>The newest 14 went live around November 20–24 and don't have impressions yet. Leading articles so far: photo backdrop sizing (3,541 impressions), retractable banner stands (2,552), garage door banners (1,806 impressions, 37 clicks, position 4.5), door banners (1,747) and personalized lawn signs (1,415). The articles have brought in 260 clicks so far. These pages typically build over 3–6 months.</p>
+    </section>
+
+    <!-- ══ BACKLINKS ══ -->
+    <section class="block" id="backlinks" data-nav="Backlinks">
+      <div class="label">Backlinks</div>
+      <h2>All six links, with DA and rankings</h2>
+      <p>Each link sits in the body of a published article, points at one of your priority product pages, and uses that product's keyword as the anchor. We checked every link live on November 24–25: on the page, pointing to the right target, and not marked nofollow or sponsored.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Target page</th><th>Placement</th><th class="num">DA</th><th class="num">DR</th><th class="num">Position before</th><th class="num">Now</th><th class="num">Last year</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">/vinyl-banners</td><td><a href="https://www.themarketingblog.co.uk/2026/10/how-to-keep-campaign-branding-consistent-offline/" target="_blank" rel="noopener">themarketingblog.co.uk</a></td><td class="num down">41</td><td class="num">53</td><td class="num">20.0</td><td class="num">23.5</td><td class="num dim">12.6</td></tr>
+          <tr><td class="strong">/large-vinyl-banners</td><td><a href="https://citiesabc.com/how-to-promote-urban-culture-without-losing-the-local-story" target="_blank" rel="noopener">citiesabc.com</a></td><td class="num">58</td><td class="num">52</td><td class="num">15.0</td><td class="num up">11.3</td><td class="num dim">11.3</td></tr>
+          <tr><td class="strong">/outdoor-banners</td><td><a href="https://www.mostlyblogging.com/offline-marketing/" target="_blank" rel="noopener">mostlyblogging.com</a></td><td class="num">71</td><td class="num">67</td><td class="num">11.6</td><td class="num">14.6</td><td class="num dim">10.2</td></tr>
+          <tr><td class="strong">/birthday-banners</td><td><a href="https://www.eyeonannapolis.net/2026/10/designing-impactful-party-spaces-visual-decor-strategies-for-milestone-celebrations/" target="_blank" rel="noopener">eyeonannapolis.net</a></td><td class="num">52</td><td class="num">62</td><td class="num">8.2</td><td class="num">13.9</td><td class="num dim">10.2</td></tr>
+          <tr><td class="strong">/custom-band-backdrops</td><td><a href="https://www.europeanbusinessreview.com/touring-on-a-budget-maximizing-roi-through-high-impact-stage-branding-assets/" target="_blank" rel="noopener">europeanbusinessreview.com</a></td><td class="num">56</td><td class="num">76</td><td class="num">15.1</td><td class="num">15.8</td><td class="num dim">15.3</td></tr>
+          <tr><td class="strong">/backdrop-banners</td><td><a href="https://www.stl.news/what-makes-an-event-backdrop-work-on-camera/" target="_blank" rel="noopener">stl.news</a> (live Nov 24)</td><td class="num">63</td><td class="num">60</td><td class="num">13.8</td><td class="num">16.0</td><td class="num dim">11.1</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">DA = Moz Domain Authority; DR = Ahrefs Domain Rating. Positions are Google Search Console page averages: "before" is the 28 days before the links were ordered (Sep 9 – Oct 6), "now" is Oct 26 – Nov 22, "last year" is the same window in 2025.</p>
+
+      <div class="callout"><strong>DA 50+:</strong> 5 of 6 meet it. themarketingblog.co.uk is DA 41 (DR 53). The agreement says DA 50+, so we're placing a 7th link from a DA 50+ site to /vinyl-banners at our cost. That's also the page that needs it most.</div>
+
+      <h3>Have rankings moved?</h3>
+      <p>Not yet, except /large-vinyl-banners, which went from 15.0 to 11.3. The other pages are flat or down. Part of that is seasonal: /backdrop-banners slipped the same way before its link existed. The links went live between late October and November 24, and links usually take 4–8 weeks to show in rankings. We'll re-read these positions in mid-January.</p>
+      <p>We'll also be straight about scale. Six links can't on their own reverse a year-long slide on your biggest head terms. /vinyl-banners was around position 12 last fall and is around 23 now. If the January read shows these pages responding, the next step we'd recommend is fewer, higher-authority US placements aimed at the money pages.</p>
+      <p class="small">Why the links started in October: at the September 4 kickoff we agreed to swap backlinks for more Reddit mentions (see AEO). When Reddit didn't work, we went back to backlinks and ordered all six on October 7.</p>
+    </section>
+
+    <!-- ══ AEO ══ -->
+    <section class="block" id="aeo" data-nav="AEO / AI visibility">
+      <div class="label">AEO / AI visibility</div>
+      <h2>From Reddit to "best of" roundups</h2>
+
+      <h3>How the change was agreed</h3>
+      <ul class="body">
+        <li><strong>Sep 4 kickoff call (recorded):</strong> we agreed to drop the backlinks and increase Reddit mentions from 5 to 10 a month, to build authority with AI tools faster.</li>
+        <li><strong>Early October:</strong> Reddit's moderators had become too strict on brand mentions, and no Reddit placements went live. On October 6–7 we went back to backlinks and replaced the Reddit work with placements in independent "best of" roundups, at no extra cost.</li>
+        <li><strong>Nov 10–11:</strong> we walked Cassie through the change and sent the live URLs.</li>
+      </ul>
+      <div class="callout warn"><strong>Fair criticism:</strong> both changes were agreed on calls, and we should have followed each one with a written change order. Going forward, any scope change gets confirmed in writing before work starts.</div>
+
+      <h3>What's live</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Roundup</th><th>Banners.com's spot</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://broodmagazine.com/3-highest-quality-banner-print-shops-in-2026/" target="_blank" rel="noopener">Brood Magazine: 3 Highest Quality Banner Print Shops in 2026</a></td><td>#1 of 3</td><td><span class="pill done">Live</span></td></tr>
+          <tr><td><a href="https://www.tapscape.com/top-6-websites-for-custom-banners-in-2026/" target="_blank" rel="noopener">Tapscape: Top 6 Websites for Custom Banners in 2026</a></td><td>#1 of 6, ahead of BannerBuzz and Vistaprint</td><td><span class="pill done">Live</span></td></tr>
+          <tr><td><a href="https://tsclistens.com/5-best-places-to-order-vinyl-banners-online/" target="_blank" rel="noopener">TSC Listens: 5 Best Places to Order Vinyl Banners Online</a></td><td>#1 of 5</td><td><span class="pill done">Live</span></td></tr>
+          <tr><td><a href="https://incredibusy.com/5-best-places-to-order-custom-vinyl-banners-online/" target="_blank" rel="noopener">Incredibusy: 5 Best Places to Order Custom Vinyl Banners Online</a></td><td>Featured</td><td><span class="pill done">Live</span></td></tr>
+          <tr><td>Two more placements in the current batch</td><td>—</td><td><span class="pill open">Due Dec 3</span></td></tr>
+          <tr><td>Final batch of three</td><td>—</td><td><span class="pill open">In progress</span></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>How it compares to the original scope</h3>
+      <ul class="body">
+        <li><strong>Agreement:</strong> 15 Reddit mentions, subreddit mapping, thread seeding and a monthly AI visibility report.</li>
+        <li><strong>Delivered and in progress:</strong> 9 roundup placements, with 4 live now and all budgeted at the same cost as the Reddit work. Each one is a permanent, independent page that ranks Banners.com at or near the top. These are the comparison pages ChatGPT, Perplexity and Google's AI Overviews pull from when someone asks where to buy banners.</li>
+        <li><strong>Not delivered:</strong> subreddit mapping and thread seeding. They were dropped along with Reddit.</li>
+        <li><strong>Short:</strong> 9 placements is fewer than 15 mentions, and the monthly report never went out. The report starts below. Any placements that land after December 2 are still included.</li>
+      </ul>
+
+      <h3>AI visibility report</h3>
+      <p>We track 20 buying prompts, such as "where can I get high quality vinyl banners online" and "best place to get a custom mesh banner online," across the major AI tools. Visibility is the share of AI answers that mention the brand. The full breakdown, prompt by prompt, by AI engine and by cited source, is in the <a href="ai-visibility-report.html"><strong>November AI visibility report</strong></a> (<a href="https://www.aipeekaboo.com/share/832985c638a0165d97e69a02ea2e23e6cae67fbcb08da3fba10f350212d6ad67?range=90" target="_blank" rel="noopener">live dashboard</a>).</p>
+      <div class="callout good"><strong>The roundups are being cited:</strong> in the latest run, the Tapscape roundup (Banners.com #1) was the 7th most-cited source across all AI engines and questions (32 citations), and Incredibusy, live since about November 24, was 11th (18). Neither was cited before.</div>
+      <p>The baseline is the average of the five runs before and at the start of the term (Aug 13, 18, 23, 28 and Sep 2). A single run swings a lot, so the average is the fairer starting point.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Brand</th><th class="num">Before term (5-run avg)</th><th class="num">Range across those runs</th><th class="num">Latest run (Nov 25)</th><th class="num">Change</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>Banners.com</td><td class="num">40%</td><td class="num">31–49%</td><td class="num">50%</td><td class="num up">+10 pts</td></tr>
+          <tr><td>Signs.com</td><td class="num">27%</td><td class="num">12–38%</td><td class="num">53%</td><td class="num">+26 pts</td></tr>
+          <tr><td>Vistaprint</td><td class="num">30%</td><td class="num">12–55%</td><td class="num">45%</td><td class="num">+15 pts</td></tr>
+          <tr><td>BannerBuzz</td><td class="num">29%</td><td class="num">14–39%</td><td class="num">27%</td><td class="num">−2 pts</td></tr>
+          <tr><td>UPrinting</td><td class="num">11%</td><td class="num">6–18%</td><td class="num">19%</td><td class="num">+8 pts</td></tr>
+        </tbody>
+      </table></div>
+      <p>In the latest run, Banners.com has the <strong>best average position of any brand (1.9)</strong> and <strong>100% positive sentiment</strong>. Signs.com is at 2.1 and 97%, Vistaprint at 2.4 and 91%. Over the full 90 days, Banners.com is #1 of 15 brands tracked (46% visibility, 15.7% share of voice), and banners.com is the domain AI answers cite most (287 citations, 12.4% of all citations).</p>
+      <div class="callout info"><strong>The honest read:</strong> Banners.com's visibility is up about 10 points on its pre-term average, and its latest run is above every pre-term run. In that latest run, Signs.com edged ahead (53% vs 50%), and Signs.com and Vistaprint are rising faster. These numbers swing run to run, so we're not claiming the roundups caused the whole change. The trend is up, and competitors are clearly investing, which is why we'd keep building placements into the new year. This report now goes out monthly.</div>
+      <p class="small">Data pulled November 30 from the tracker. The tracker paused between September 2 and November 25, and runs every 5 days now that it's restarted.</p>
+    </section>
+
+    <!-- ══ PAID MEDIA ══ -->
+    <section class="block" id="paid" data-nav="Paid media">
+      <div class="label">Paid media</div>
+      <h2>Changes, creative and tracking</h2>
+
+      <h3>Changes made</h3>
+      <ul class="body">
+        <li><strong>Tracking audit and fixes:</strong> found the GA4 break (Sep 11–16) and the Meta pixel double-counting purchases, which we fixed Oct 9. We also worked with your developer on the cookie-consent issue that was stripping traffic sources.</li>
+        <li><strong>Launch:</strong> Google Ads in late September, Meta on October 1, with a catalog built from Merchant Center and audiences from Klaviyo and your 5-year customer file.</li>
+        <li><strong>Oct 30:</strong> Shopping restructured so every banner product has a campaign.</li>
+        <li><strong>Performance Max for new customers paused</strong> after $849 with no purchases.</li>
+        <li><strong>Nov 16:</strong> paused non-branded Search ($1,549 for one purchase) and moved that budget to Performance Max Core ($130/day) and Retargeting ($65/day).</li>
+        <li><strong>Merchant Center:</strong> new category structure and product tagging.</li>
+        <li><strong>Nov 26:</strong> budgets stepped down to follow your holiday calendar.</li>
+        <li><strong>Reporting:</strong> performance update (Oct 1 – Nov 2) and Learning Journal (Nov 1–16). Test, duplicate and incomplete orders are excluded, and the blended ROAS line was removed at your request.</li>
+      </ul>
+
+      <h3>Creative produced</h3>
+      <p>Your approved videos went into Meta and Performance Max in November, alongside the image and copy sets built for launch. We'll bring the full asset list, with each item's live date, to Tuesday's call.</p>
+
+      <h3>Results so far</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Period</th><th>Channel</th><th class="num">Spend</th><th class="num">Reported revenue</th><th class="num">ROAS</th></tr></thead>
+        <tbody>
+          <tr><td>Oct 1 – Nov 2</td><td>Google Ads</td><td class="num">$16,609</td><td class="num">$23,710</td><td class="num">1.43x</td></tr>
+          <tr><td>Oct 1 – Nov 2</td><td>Meta</td><td class="num">$1,781</td><td class="num">49 purchases counted (20 matched to orders, $7,203)</td><td class="num dim">—</td></tr>
+          <tr><td>Nov 1–16</td><td>Google Ads</td><td class="num">$9,035</td><td class="num">$12,875</td><td class="num">1.42x</td></tr>
+          <tr><td>Nov 1–16</td><td>Meta</td><td class="num">$819</td><td class="num">Signal only until tracking is confirmed</td><td class="num dim">—</td></tr>
+        </tbody>
+      </table></div>
+      <p>Branded search is the strongest campaign (3.43x). Store revenue for Nov 2–16 was $148,965 from 492 orders, about $9,931 a day against $9,425 in October (+5%). First-time customers brought in 36.7% of it.</p>
+      <div class="callout"><strong>Against the goal:</strong> the kickoff target was a 2.0 ROAS. Google is at about 1.4x on platform numbers, so we're not there yet. Until tracking is fully trustworthy, part of that gap is measurement and part is performance.</div>
+
+      <h3>Where tracking stands</h3>
+      <p>Since you removed the cookie banner on November 17:</p>
+      <ul class="body">
+        <li>GA4 records the traffic source from the first page, including Facebook's in-app browser.</li>
+        <li>Ad visits recorded in GA4 roughly doubled the week of Nov 17: Google Ads 214 → 430, Facebook 5 → 151.</li>
+        <li>Orders carry their real order numbers, with no double-counting across 280 orders.</li>
+      </ul>
+      <p><strong>Still open:</strong> we haven't yet seen a Facebook-ad purchase attributed to Facebook in GA4. 44 of 324 purchase events are missing order details, and some product values are missing on Meta events. Before the change, GA4 caught about 55% of orders. Your daily orders from November 8 will show how far that gap has closed.</p>
+    </section>
+
+    <!-- ══ PERFORMANCE ══ -->
+    <section class="block" id="performance" data-nav="Performance">
+      <div class="label">Performance</div>
+      <h2>Results against where we started</h2>
+      <h3>Organic clicks, year over year</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Month</th><th class="num">2025</th><th class="num">2026</th><th class="num">Year over year</th></tr></thead>
+        <tbody>
+          <tr><td>August (before we started)</td><td class="num">13,772</td><td class="num">7,006</td><td class="num down">−49%</td></tr>
+          <tr><td>September</td><td class="num">12,473</td><td class="num">6,999</td><td class="num down">−44%</td></tr>
+          <tr><td>October</td><td class="num">9,307</td><td class="num">5,929</td><td class="num down">−36%</td></tr>
+          <tr><td>November 1–22</td><td class="num">5,314</td><td class="num">3,401</td><td class="num down">−36%</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="body">
+        <li><strong>The gap with last year narrowed from −49% to −36%.</strong> Traffic held flat from August to September this year (7,006 → 6,999), while last year it fell 9% over the same months. Fall declines in both years are seasonal.</li>
+        <li><strong>Still down year over year.</strong> Organic traffic hasn't recovered to last year's level.</li>
+        <li><strong>The new articles</strong> are indexed and ranking (median position 6.9), with 35,368 impressions in their first weeks.</li>
+        <li><strong>The money pages</strong> are still 3–5 positions below last year. That's what the backlinks target, and it's too early to judge them.</li>
+        <li><strong>Paid:</strong> Google at about 1.4x against a 2.0 target, with tracking now mostly reliable (see Paid media).</li>
+      </ul>
+      <p class="small">Correction: our November 10 note put November at −29% year over year. That was a partial-month figure. With complete data through November 22 it's −36%.</p>
+    </section>
+
+    <!-- ══ MAKE-GOOD ══ -->
+    <section class="block" id="next" data-nav="What we'll finish">
+      <div class="label">What we'll finish</div>
+      <h2>Everything owed, with dates</h2>
+      <p>All of this happens at no cost and whether or not we continue past December 2.</p>
+      <div class="step"><div class="sh"><span class="sn">1</span><h3>Final 40 articles</h3></div><p>Written and delivered as soon as you sign off on the topic list sent November 25. No cost, before or after December 2, edits included.</p></div>
+      <div class="step"><div class="sh"><span class="sn">2</span><h3>7th backlink</h3></div><p>A DA 50+ placement to /vinyl-banners, to make up for the DA 41 link. Live in December.</p></div>
+      <div class="step"><div class="sh"><span class="sn">3</span><h3>Remaining roundup placements</h3></div><p>Two due December 3, plus the final batch of three in December. That brings the total to 9.</p></div>
+      <div class="step"><div class="sh"><span class="sn">4</span><h3>Reporting</h3></div><p>Core Web Vitals, sitemap, page CTR and AI visibility, monthly. The first is this document. A ranking re-read for the six link targets follows in mid-January.</p></div>
+    </section>
+
+    <section class="cta">
+      <div class="label" style="color:var(--et-honey)">Tuesday, December 1</div>
+      <h2>Let's go through it together</h2>
+      <p>We'd rather earn the next term than hold you to one. On Tuesday we'll walk through any line in this document, answer every question, and you can decide what comes next.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+  const toc = document.getElementById('toc');
+  const secs = [...document.querySelectorAll('section[data-nav]')];
+  secs.forEach(s => { const a = document.createElement('a'); a.href = '#' + s.id; a.textContent = s.getAttribute('data-nav'); toc.appendChild(a); });
+  const links = [...toc.children];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id)); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
