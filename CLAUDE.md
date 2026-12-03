@@ -20,8 +20,7 @@ embertribe-decks/
 │   ├── {prospect-slug}.html                      # legacy flat-file pitch decks
 │   ├── images/                                   # shared images (case study screenshots, logos)
 │   └── {client-slug}/                            # SEO growth roadmaps — one folder per client
-│       ├── growth-roadmap.html           # 13-slide deck (deploys publicly)
-│       └── keyword-research.xlsx                 # companion workbook (in repo, NOT linked publicly)
+│       └── growth-roadmap.html           # 13-slide deck (deploys publicly)
 ├── .claude/
 │   └── skills/
 │       ├── pitch-deck/                           # original pitch-deck skill
@@ -34,7 +33,7 @@ embertribe-decks/
 | Skill | Purpose |
 |-------|---------|
 | `pitch-deck` | Generate branded audit/pitch decks from prospect data — output to `decks/{slug}.html` |
-| `seo-growth-roadmap` | Generate SEO growth roadmap bundle (deck + xlsx) — output to `decks/{client-slug}/` |
+| `seo-growth-roadmap` | Generate SEO growth roadmap deck — output to `decks/{client-slug}/`; the keyword workbook is a Google Sheet |
 | `embertribe-design` | EmberTribe brand design system — tokens, Quatro fonts, logos, components, and page templates (`templates/growth-roadmap-deck`, `templates/client-report`, `templates/content-plan`) |
 | `partnership` | Generate a partner's active-account tier dashboard ("setup /partnership for {name}") — qualifying accounts against the $1,500 MRR floor, current tier, path to next tier. Output to `decks/{partner-slug}/dashboard.html`, public |
 
@@ -45,7 +44,7 @@ The EmberTribe brand design system lives in `.claude/skills/embertribe-design/`.
 ## Rules
 
 1. **Pitch decks → `decks/{slug}.html`** (flat); **SEO growth roadmaps → `decks/{client-slug}/growth-roadmap.html`** (nested); **partnership dashboards → `decks/{partner-slug}/dashboard.html`** (public, no password gate)
-2. **xlsx companions live in the client folder** but aren't linked from anywhere public — sales team grabs them from the repo or shares directly with prospects
+2. **No client data files under `decks/`.** Cloudflare Pages serves everything under `decks/` at decks.embertribe.com, so any file there can be downloaded by URL. The keyword workbook is a Google Sheet shared directly; local xlsx copies live in `EmberTribe/clients/{slug}/growth-roadmap/` (keyword workbooks removed from here 2026-12-03)
 3. **Single-file HTML** — no external dependencies, everything inline (except shared images in `decks/images/` and shared Quatro fonts in `decks/fonts/`, referenced as `../images/...` / `../fonts/...` from inside a client folder, or `fonts/...` from a flat deck)
 4. **`pitch-deck` skill** — if something needs changing, flag it for Josh
 5. **`seo-growth-roadmap` skill** — canonical copy is mirrored in both `embertribe-decks` and `EmberTribe`; supporting scripts (site crawl, PageSpeed, GA4/GSC pulls, xlsx generators) live in `EmberTribe/scripts/`. Keep both copies in sync when editing.
