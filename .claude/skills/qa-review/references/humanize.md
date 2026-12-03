@@ -67,6 +67,19 @@ note / worth noting"
 - Generic positive endings — "The future looks bright", "…is well worth it".
 - Answering objections nobody raised; rejecting alternatives nobody proposed ("This
   isn't about chasing trends").
+- **"rather than X" as decoration.** The commonest form this takes in our articles. Test:
+  delete "rather than X" and reread. If the meaning holds, X was decoration and goes.
+  Keep it only when X is something the reader could genuinely buy or do, and knowing it
+  is wrong changes their order: "pole pockets rather than grommets", "ship folded rather
+  than flat". Two forms are always wrong:
+  · **The strawman scold** — "rather than assuming / guessing / taking whatever is
+    nearest / defaulting to". The reader never said they would guess. Inventing a
+    careless version of them to argue against is condescending, and it pads.
+  · **"reads as X rather than Y"** — "reads as neglect rather than cheer". State what it
+    reads as and stop.
+  Found at 2.8 per 1,000 words across a 10-article Banners.com batch (44 instances, 9 of
+  10 articles) before anyone noticed. `roll rather than fold` alone appeared in four
+  separate articles, which is the recurrence rule as much as this one.
 - Bold-mini-heading bullet lists where prose would carry it; heading restated as the
   first sentence under it.
 - Em dashes inside sentences — house rule is zero in client prose. (An em dash as a

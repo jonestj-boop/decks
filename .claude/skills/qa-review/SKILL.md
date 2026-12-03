@@ -28,6 +28,10 @@ Run the review as a **fresh sub-agent** — never review in the context that pro
 work. Model: **at or above the tier that produced the deliverable** (house decision
 2026-08-13: QA runs a tier above a smaller-model writer; work produced by the main
 session gets reviewed at the session tier — the freshness is the point). Web access on.
+Default since 2026-10-16: article QA runs on Opus 5.5 in a fresh context (writers are Opus
+5.5, so the rule holds); Fable only on demand, said in the dispatch for a named client or
+batch (A/B evidence: docs/ab-pilot/qa-model-ab-2026-10-16.md). Deliverables produced by a
+Fable session keep Fable QA under the same rule.
 
 Dispatch prompt template (fill the manifest, keep the rest verbatim):
 
@@ -48,6 +52,9 @@ Manifest:
 Write the full report to {client working dir}/qa-report.md and return only the verdict
 line and the P1/P2/P3 counts.
 ```
+
+Relay a review's findings only after it has returned and its report is on disk; never
+summarize reviews that are still running.
 
 ## Ground-truth bundle (assemble per client before dispatch)
 
@@ -73,6 +80,7 @@ warnings instead.
 | Content plan | `scripts/validate-content-plan.py <plan>` |
 | Workbook copy / email / report | `scripts/validate-prose-tells.py <files> --client {slug}` |
 | Article | the client's article validators (per blog-writer) · `scripts/validate-prose-tells.py` |
+| Refresh (article or page) | as Article, plus `scripts/refresh-transformation.py <new.md> <live before copy>`: FAIL (over 50% 7-word-shingle survival, overall or in any section) is a P1 |
 
 **Then review each dimension.** Skip a dimension only if the manifest says it doesn't
 apply; say so in the report.
@@ -83,7 +91,9 @@ apply; say so in the report.
 - **B. Factual accuracy** — every claim traced. Client claims → `brand-facts.md` or the
   live site (fetch it). External stats, named studies, citations → verify on the live
   web; a plausible citation that doesn't resolve is fabricated until proven otherwise.
-  Competitor claims → check the competitor's live site.
+  Resolving is not supporting: re-open each source and confirm it backs the exact
+  sentence it is attached to. Competitor claims → check the competitor's live site;
+  every named product, price and size must exist and be current.
 - **C. Data integrity** — recompute displayed numbers from the source artifacts.
   Post-gate figures where the standard requires them (a raw-gap number presented as
   opportunity is a P1). Cross-artifact consistency (cover stat = trajectory baseline,
@@ -97,6 +107,46 @@ apply; say so in the report.
   specific belongs.
 - **F. Mechanics** — grammar, spelling, punctuation, casing per the house type rules.
 - **G. Format compliance** — the deliverable's own checklist, item by item.
+- **H. Reader's state of knowledge** — read it cold, as the recipient, who has none of the
+  context that produced it. Flag every sentence that references something they did not
+  experience: a plan we considered and dropped, a draft they never saw, an approach we
+  argued about internally, a heading that assumes they followed a reasoning we never showed
+  them. Grep for "was about to", "instead of", "originally", "at first", "I would have",
+  "rather than the", "as I mentioned". This is not about hiding things; genuine uncertainty
+  and real corrections stay. The test is whether the reader lived through it. The failure
+  mode is a deliverable that went through several revision cycles and kept residue from the
+  turns in between, which reads as wavering and makes a correct recommendation sound
+  provisional.
+
+**Verification methods** (apply each wherever the deliverable gives it something to check):
+- **Absence is a hypothesis.** A "the page (or the firm) does not say X" finding, yours or the
+  deliverable's, needs the rendered page's `document.body.textContent` (hidden tabs and accordions:
+  a static fetch and `innerText` miss them), the sentence around every hit read, and a control
+  query or known-good page proving the search or pattern can match. For a firm, sweep the whole
+  site serially with pauses: sitemap, blog posts, script payloads, form-linked terms. A negative
+  needs a source that states it; what the sweep cannot settle is a P3 question, and any fix brief
+  resting on it keeps the writer's NO-GO exit.
+- **Grep the proposition, not the string.** Before sweeping a defective claim, write the
+  proposition down and list its surface forms: literal phrasing, derived arithmetic, spelled-out
+  numerals, synonyms, other figures asserting it. Re-sweep corpus-wide after the fix (delivered
+  work included) and read one rendered page end to end.
+- **De-identification checks the remainder.** After a name comes out, grep what is left for that
+  source's specifics (terms, counts, date ranges, price structure, quoted wording); if they survive,
+  lift them to a real category or attribute them in prose. Buckets that map one-to-one onto the
+  removed names are a rename, not a category.
+- **Approve the rendered output.** Review the file that ships, at full size, never the renderer's
+  input or a downscaled proof. Where a builder auto-crops or auto-frames, check its opt-out list and
+  grep for a sibling builder's separate one.
+- **A bulk edit or revert gets its own cold QA.** Measure, before and after and over the whole set,
+  every constraint it could move, the opposing ones first (sentence vs paragraph length, cuts vs
+  word count, antecedents, counts vs their lists, conditionals). The edit brief must carry all of
+  them, not only the rule it enforced; agents' self-reported metrics are not evidence.
+- **Client-written pages are never fixed.** An error on a page the client wrote goes to the
+  client's findings register (URL, exact wording, date opened), not into an edit or a P1 against our
+  work; the register is re-verified live and delivered once, at the end of the contracted work.
+  Questions whose answer changes our work stay out of it and go out before the batch that needs them.
+- **Article batches:** one cross-article image audit: no concept repeated, each image shows the
+  article's subject.
 
 **Evidence rule:** every finding names its location (slide/row/line), quotes the
 offending content, and states what convinced you (URL fetched, number recomputed,

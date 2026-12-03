@@ -49,6 +49,7 @@ constructions.
   (leading bullet glyphs are house style) · no performance guarantees · no emoji in
   client deliverables.
 - Edit prose only — leave code, data, frontmatter, URLs, and markup structure alone.
+- **Scrub by rewriting, never by deleting substrings.** To strip internal references (names, file paths, notes) from client copy, use an explicit rewrite table whose every entry yields a grammatical sentence on its own. Then gate the output: grep the SAME pattern list the table covers and refuse on any hit, and flag any sentence that starts lowercase (a scrubbed head) or has unbalanced parens.
 - **Feed the loop.** If the text came back from a client who flagged specific phrasing,
   add those phrases to the client's `banned-title-phrases.yaml` (or topics to
   `rejected-topics.yaml`) in the same session, per the checklist's feedback-loop rule.
