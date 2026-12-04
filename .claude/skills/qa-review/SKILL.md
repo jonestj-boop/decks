@@ -80,7 +80,7 @@ warnings instead.
 | Content plan | `scripts/validate-content-plan.py <plan>` |
 | Workbook copy / email / report | `scripts/validate-prose-tells.py <files> --client {slug}` |
 | Article | the client's article validators (per blog-writer) · `scripts/validate-prose-tells.py` |
-| Refresh (article or page) | as Article, plus `scripts/refresh-transformation.py <new.md> <live before copy>`: FAIL (over 50% 7-word-shingle survival, overall or in any section) is a P1 |
+| Refresh (article or page) | as Article, plus `scripts/refresh-transformation.py <new.md> <live before copy>`: FAIL (over 50% 7-word-shingle survival, overall or in any section) is a P1 on a DEPTH FULL row. A DEPTH LIGHT row (content-planning `modules/refresh-evaluation.md`: the page earns traffic, so its title, H1 and ranking sections stay) skips the floor and is checked the other way: the protected search answered near the top, every KEEP section still answering its question, the section order kept |
 
 **Then review each dimension.** Skip a dimension only if the manifest says it doesn't
 apply; say so in the report.
