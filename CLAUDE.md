@@ -55,3 +55,7 @@ The EmberTribe brand design system lives in `.claude/skills/embertribe-design/`.
 - Everything under `decks.embertribe.com/internal/*` is protected by HTTP Basic Auth via `functions/internal/_middleware.js` (Cloudflare Pages Function at repo root)
 - Password check only, any username works. Default password lives in the middleware; override with `INTERNAL_DOCS_PASSWORD` env var in the Pages project settings
 - Organize by project: `decks/internal/{project-slug}/{doc}.html`
+
+## Client emails
+
+The user sends every email. Give the final text in chat, ready to paste; Gmail drafts only when asked; never send, and never post an email on a draft/compose card (in Claude Projects its button sends the mail). Full rule: `EmberTribe/CLAUDE.md`, Client communication.
