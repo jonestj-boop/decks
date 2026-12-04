@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safe App Kickoff Agenda · EmberTribe</title>
+<style>
+  @font-face { font-family:"Quatro"; src:url("../../fonts/Quatro_Reg.otf") format("opentype");      font-weight:400; font-display:swap; }
+  @font-face { font-family:"Quatro"; src:url("../../fonts/Quatro_SemiBold.otf") format("opentype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Quatro"; src:url("../../fonts/Quatro_Bold.otf") format("opentype");     font-weight:700; font-display:swap; }
+
+  :root {
+    --et-red:#FF333C; --et-red-deep:#E62831; --et-black:#000000; --et-honey:#FFB000; --et-white:#FFFFFF;
+    --client-accent:#1249a1; --client-accent-soft:#e7eefa;
+    --ink-700:#303030; --ink-600:#474747; --ink-500:#6b6b6b; --ink-300:#c4c4c4; --ink-200:#DFDFDF;
+    --ink-100:#efefef; --ink-50:#f7f7f7;
+    --surface:#FFFFFF; --subtle:#f7f7f7; --border:#e7e7e7;
+    --good:#2FC171; --warn:#FFB000; --bad:#FF333C;
+    --sidebar:264px; --maxw:820px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:"Quatro","Calibri","Segoe UI",system-ui,sans-serif; color:var(--ink-700);
+         background:var(--surface); -webkit-font-smoothing:antialiased; line-height:1.6; }
+  a { color:var(--et-red); text-decoration:none; } a:hover { color:var(--et-red-deep); }
+
+  /* ── LAYOUT ────────────────────────────────────────────────────────── */
+  .shell { display:grid; grid-template-columns:var(--sidebar) 1fr; }
+
+  /* ── SIDEBAR ───────────────────────────────────────────────────────── */
+  aside { position:sticky; top:0; align-self:start; height:100vh; background:var(--et-red);
+          color:#fff; padding:34px 26px; display:flex; flex-direction:column; }
+  aside .brand { display:flex; align-items:center; gap:8px; font-weight:700; font-size:13px;
+                 letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+  aside .brand b { color:var(--et-black); }
+  aside .doc-type { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--et-black); opacity:0.7; margin-bottom:34px; }
+  aside nav { display:flex; flex-direction:column; gap:2px; }
+  aside nav a { color:rgba(255,255,255,0.72); font-size:13.5px; padding:8px 12px; border-radius:8px;
+                border-left:2px solid transparent; transition:all .15s; }
+  aside nav a:hover { color:#fff; background:rgba(0,0,0,0.12); }
+  aside nav a.active { color:#fff; font-weight:700; border-left-color:var(--et-black); background:rgba(0,0,0,0.16); }
+  aside .foot { margin-top:auto; font-size:11px; color:rgba(255,255,255,0.6); line-height:1.6; }
+
+  /* ── MAIN ──────────────────────────────────────────────────────────── */
+  main { padding:0; }
+  .block { padding:72px 64px; border-bottom:1px solid var(--border); max-width:calc(var(--maxw) + 128px); }
+  .block > * { max-width:var(--maxw); }
+
+  /* ── MASTHEAD ──────────────────────────────────────────────────────── */
+  .masthead { background:var(--surface); color:var(--et-black); max-width:none; padding:88px 64px; border-bottom:4px solid var(--et-red); }
+  .masthead .client-logo { max-height:46px; max-width:200px; margin-bottom:30px; object-fit:contain; }
+  .masthead .label { color:var(--et-red); }
+  .masthead h1 { color:var(--et-black); }
+  .masthead .subtitle { color:var(--ink-500); }
+  .masthead .meta { display:flex; gap:40px; margin-top:34px; font-size:13px; color:var(--ink-500); }
+  .masthead .meta b { display:block; color:#fff; font-weight:700; margin-top:3px; font-size:14.5px; }
+
+  /* ── TYPE ──────────────────────────────────────────────────────────── */
+  .label { font-weight:700; font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--et-red); margin-bottom:14px; }
+  h1 { font-weight:700; font-size:52px; line-height:1.03; letter-spacing:-0.02em; margin-bottom:18px; color:var(--et-black); }
+  h2 { font-weight:700; font-size:32px; line-height:1.12; letter-spacing:-0.015em; margin-bottom:16px; color:var(--et-black); }
+  h3 { font-weight:700; font-size:19px; margin:26px 0 10px; color:var(--et-black); }
+  .subtitle { font-size:18px; line-height:1.55; color:var(--ink-500); }
+  p { font-size:16px; margin-bottom:14px; }
+  .lede { font-size:20px; line-height:1.55; color:var(--ink-600); margin-bottom:20px; }
+  ul.body, ol.body { margin:0 0 16px 0; padding:0; list-style:none; }
+  ul.body li { font-size:16px; line-height:1.7; padding-left:22px; position:relative; margin-bottom:6px; }
+  ul.body li::before { content:"—"; position:absolute; left:0; color:var(--et-red); font-weight:700; }
+
+  /* ── STAT ROW ──────────────────────────────────────────────────────── */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:8px 0 4px; }
+  .stat { background:var(--subtle); border-radius:14px; padding:22px; }
+  .stat .v { font-weight:700; font-size:36px; line-height:1; letter-spacing:-0.02em; color:var(--et-black); }
+  .stat .v.red{color:var(--et-red);} .stat .v.accent{color:var(--client-accent);} .stat .v.good{color:var(--good);}
+  .stat .k { font-size:12.5px; color:var(--ink-500); margin-top:8px; line-height:1.4; }
+
+  /* ── SCORE GAUGE (CRO audit) ───────────────────────────────────────── */
+  .score { display:flex; align-items:center; gap:26px; background:var(--subtle); border-radius:16px; padding:26px 30px; margin:10px 0; }
+  .score .ring { --p:64; width:104px; height:104px; border-radius:50%; flex:none;
+    background:conic-gradient(var(--et-red) calc(var(--p)*1%), var(--ink-200) 0); display:flex; align-items:center; justify-content:center; }
+  .score .ring::after { content:""; position:absolute; }
+  .score .ring b { width:78px; height:78px; background:var(--surface); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:700; color:var(--et-black); }
+  .score .st h3 { margin:0 0 4px; } .score .st p { margin:0; color:var(--ink-500); font-size:14.5px; }
+
+  /* ── FINDINGS (numbered) ───────────────────────────────────────────── */
+  .finding { display:grid; grid-template-columns:44px 1fr; gap:18px; padding:22px 0; border-top:1px solid var(--border); }
+  .finding:first-of-type { border-top:none; }
+  .finding .fn { font-weight:700; font-size:22px; color:var(--et-red); line-height:1; }
+  .finding h3 { margin:0 0 6px; font-size:19px; }
+  .finding p { margin:0 0 8px; font-size:15px; color:var(--ink-600); }
+  .tag-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+
+  /* ── CALLOUT ───────────────────────────────────────────────────────── */
+  .callout { border-left:3px solid var(--et-red); background:#fff5f5; padding:16px 20px; border-radius:0 10px 10px 0; margin:16px 0; font-size:15px; line-height:1.6; }
+  .callout strong { color:var(--et-red-deep); }
+  .callout.info{border-color:var(--client-accent);background:var(--client-accent-soft);} .callout.info strong{color:var(--client-accent);}
+  .callout.good{border-color:var(--good);background:#e9f9f0;} .callout.good strong{color:var(--good);}
+  .callout.warn{border-color:var(--warn);background:#fff8e8;} .callout.warn strong{color:#9a6a00;}
+
+  /* ── PILLS / PRIORITY ──────────────────────────────────────────────── */
+  .pill { display:inline-block; padding:3px 10px; border-radius:20px; font-size:10.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; }
+  .pill.p1{background:#ffe1e2;color:#c62828;} .pill.p2{background:#fff0d6;color:#a86a00;} .pill.p3{background:#e4f6ec;color:#1f8a4c;}
+  .pill.eff{background:var(--ink-100);color:var(--ink-600);}
+
+  /* ── TABLE ─────────────────────────────────────────────────────────── */
+  table { width:100%; border-collapse:collapse; font-size:14.5px; margin:14px 0; }
+  th { text-align:left; padding:11px 14px; font-weight:700; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#fff; background:var(--et-black); }
+  th.accent{background:var(--client-accent);} th.red{background:var(--et-red);}
+  td { padding:11px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+  tbody tr:last-child td { border-bottom:none; }
+  tbody tr:nth-child(even) td { background:var(--ink-50); }
+  .num { text-align:right; font-variant-numeric:tabular-nums; } .strong{font-weight:700;}
+  .up{color:var(--good);font-weight:700;} .down{color:var(--bad);font-weight:700;} .dim{color:var(--ink-500);}
+
+  /* ── BARS ──────────────────────────────────────────────────────────── */
+  .bars { display:flex; flex-direction:column; gap:9px; margin:14px 0; }
+  .bar { display:grid; grid-template-columns:180px 1fr 62px; align-items:center; gap:14px; }
+  .bar .bl { font-size:13.5px; text-align:right; } .bar .bt { height:24px; background:var(--ink-100); border-radius:6px; overflow:hidden; }
+  .bar .bf { height:100%; border-radius:6px; background:var(--client-accent); } .bar .bf.red{background:var(--et-red);} .bar .bf.honey{background:var(--et-honey);}
+  .bar .bv { font-size:13.5px; font-weight:700; }
+
+  /* ── FIGURE PLACEHOLDER ────────────────────────────────────────────── */
+  .figure { background:var(--ink-100); border:1px dashed var(--ink-300); border-radius:12px; min-height:220px;
+            display:flex; align-items:center; justify-content:center; color:var(--ink-500); font-size:13px; text-align:center; padding:24px; margin:16px 0; }
+
+  /* ── STEP / WORKBOOK ITEM ──────────────────────────────────────────── */
+  .step { border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin:14px 0; }
+  .step .sh { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  .step .sn { width:30px; height:30px; flex:none; background:var(--et-red); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+  .step h3 { margin:0; }
+  .checklist { list-style:none; margin:10px 0 0; }
+  .checklist li { font-size:15px; padding:6px 0 6px 30px; position:relative; border-top:1px solid var(--border); }
+  .checklist li:first-child { border-top:none; }
+  .checklist li::before { content:"☐"; position:absolute; left:0; color:var(--ink-300); font-size:18px; top:5px; }
+
+  /* ── CTA STRIP ─────────────────────────────────────────────────────── */
+  .cta { background:var(--et-black); color:#fff; max-width:none; padding:64px; }
+  .cta h2 { color:#fff; } .cta p { color:rgba(255,255,255,0.7); }
+  .btn { display:inline-block; background:var(--et-red); color:#fff; font-weight:700; font-size:16px; padding:15px 34px; border-radius:10px; margin-top:14px; }
+  .btn:hover { background:var(--et-red-deep); color:#fff; }
+
+  @media (max-width:900px) {
+    .shell { grid-template-columns:1fr; }
+    aside { position:static; height:auto; flex-direction:row; align-items:center; flex-wrap:wrap; gap:12px; }
+    aside nav { flex-direction:row; flex-wrap:wrap; } aside .foot { display:none; }
+    .block, .masthead, .cta { padding:48px 28px; } .stats { grid-template-columns:repeat(2,1fr); }
+  }
+  @media print {
+    .shell { grid-template-columns:1fr; } aside { display:none; }
+    .block { page-break-inside:avoid; border-bottom:none; }
+  }
+  .masthead .meta b { color:var(--et-black); }
+  .masthead { padding:56px 64px; }
+  .block { padding:44px 64px; }
+  .ag td:first-child { width:70px; font-weight:700; white-space:nowrap; }
+  .ag td:nth-child(3) { width:110px; }
+  table { font-size:14px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  @media (max-width:900px) { .shell { grid-template-columns:minmax(0,1fr); } .grid2 { grid-template-columns:1fr; } table { display:block; overflow-x:auto; font-size:13px; } .block, .masthead { padding:32px 20px; } h1 { font-size:36px; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand"><span><b>ember</b>tribe</span></div>
+    <div class="doc-type">Call agenda · Internal</div>
+    <nav id="toc"></nav>
+    <div class="foot">Safe App · Fri Dec 4<br>1:00 PM ET / 10:00 AM PT · 30 min<br><a href="client-one-pager" style="color:#fff;text-decoration:underline">Client one-pager →</a></div>
+  </aside>
+  <main>
+    <section class="masthead" id="top">
+      <div class="label">Internal · Call agenda</div>
+      <h1>Safe App kickoff</h1>
+      <p class="subtitle">First working call since AJ signed on Dec 1. Goal: leave with one agreed scoreboard, every access item owned, and the 14-day plan approved in principle.</p>
+      <div class="meta">
+        <div>When<b>Fri Dec 4, 1:00 PM ET</b></div>
+        <div>Length<b>30 minutes</b></div>
+        <div>Safe App<b>AJ Singh (Vish if available)</b></div>
+        <div>EmberTribe<b>TJ, Andres + team</b></div>
+      </div>
+    </section>
+
+    <section class="block" id="prep" data-nav="Before the call">
+      <div class="label">Before the call · 10 minutes</div>
+      <ul class="checklist">
+        <li>Read the <a href="client-one-pager">client one-pager</a>, especially the expectation gap and the promises we made</li>
+        <li>Andres: have the 3-campaign Meta structure and the first statics batch ready to describe in two minutes</li>
+        <li>Check access status: Meta, GA4 and Tag Manager look done. Google Ads ID and the website login are still open</li>
+        <li>Pick one person to take notes and send the recap email today (AJ prefers email)</li>
+        <li>Remember the term: 3 months, $10K a month, AJ can leave with 14 days' notice. The first 30 days have to show progress</li>
+      </ul>
+    </section>
+
+    <section class="block" id="agenda" data-nav="Agenda">
+      <div class="label">Agenda · 30 minutes</div>
+      <table class="ag">
+        <thead><tr><th>Time</th><th>Topic</th><th>Lead</th></tr></thead>
+        <tbody>
+          <tr><td>0–3</td><td><b>Welcome and who does what.</b> Introduce each owner: paid media (Andres), content and brand mentions, account management. One point of contact for AJ, and email as the default channel</td><td>TJ</td></tr>
+          <tr><td>3–10</td><td><b>Agree the scoreboard.</b> Confirm the definition of a qualified demo, and the target of 35–40 a month. Resolve the $50 CPA in the intake: is that per lead or per qualified demo? Agree what we report weekly (spend, leads, booked demos, qualified demos, activations by channel)</td><td>TJ</td></tr>
+          <tr><td>10–17</td><td><b>Tracking and access.</b> Where "Website Schedule" fires today. How Attio marks booked, showed, qualified and activated. Open items: Google Ads customer ID, website login, pixel dataset "Manage" access, Attio export, ClickFunnels walkthrough</td><td>Andres</td></tr>
+          <tr><td>17–25</td><td><b>The first 14 days.</b> Meta: take over now, consolidate to 3 always-on campaigns, relaunch proven statics with exclusions. Google: brand and platform campaigns with negatives. Mentions: first 6 ordered now, the other 6 at mid-month. Content: merge plan for overlapping posts and the first 50 articles. Launch plan comes to AJ for approval before anything goes live</td><td>Andres + team</td></tr>
+          <tr><td>25–28</td><td><b>Approvals.</b> Who approves ads and articles on Safe's side, how fast (we'd ask for 2 business days), and who signs off on fee and compliance claims. What happens to the in-house writer's posts so we don't duplicate topics</td><td>TJ</td></tr>
+          <tr><td>28–30</td><td><b>Recap and next touchpoint.</b> Read back owners and dates. Set the weekly report day and the next call</td><td>TJ</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block" id="decisions" data-nav="Decisions to leave with">
+      <div class="label">Leave the call with</div>
+      <div class="grid2">
+        <ul class="checklist">
+          <li>Qualified demo definition and monthly target, agreed</li>
+          <li>Whether the $50 CPA means per lead or per qualified demo</li>
+          <li>Owner and date for each open access item</li>
+          <li>Approval contact and turnaround time</li>
+        </ul>
+        <ul class="checklist">
+          <li>Starting ad split agreed (about $5K Meta / $2K Google) inside the $7K budget</li>
+          <li>Weekly report day and format (email)</li>
+          <li>The mobile app angle cleared for first-batch creative</li>
+          <li>Next call booked</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="questions" data-nav="Questions for AJ">
+      <div class="label">Questions for AJ</div>
+      <div class="grid2">
+        <div>
+          <h3 style="margin-top:0">Tracking and sales</h3>
+          <ul class="body">
+            <li>In Attio, what statuses mark booked, showed, qualified and activated? Can you export them since May?</li>
+            <li>What's your show rate and close rate on demos, roughly?</li>
+            <li>Does anything fire when a merchant connects Stripe or Shopify? Where?</li>
+            <li>Intake mentions documented lead qualification standards, but the upload is empty. Can you send them?</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Content and brand</h3>
+          <ul class="body">
+            <li>What is the in-house writer publishing now, so our 100 articles don't overlap?</li>
+            <li>Who reviews fee, rule and compliance claims in articles?</li>
+            <li>Disputer or Stopper: which to lead with in ads and on Google?</li>
+            <li>Can you start asking for Shopify App Store reviews after each won case?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="avoid" data-nav="Watch-outs">
+      <div class="label">Watch-outs</div>
+      <ul class="body">
+        <li><b>Don't promise guaranteed links.</b> The scope sells brand mentions. Most link, not all. We report every live URL and say which ones link</li>
+        <li><b>Don't promise a $50 cost per qualified demo.</b> History says $244+ per reported schedule. Set baselines in the first 30 days, then targets</li>
+        <li><b>Don't launch anything new without AJ's approval.</b> We said the launch plan comes to him first</li>
+        <li><b>Use merchant language only.</b> Nothing that reads like a consumer disputing a charge with their bank</li>
+      </ul>
+    </section>
+  </main>
+</div>
+<script>
+  const toc = document.getElementById('toc');
+  const secs = [...document.querySelectorAll('section[data-nav]')];
+  secs.forEach(s => { const a = document.createElement('a'); a.href = '#' + s.id; a.textContent = s.getAttribute('data-nav'); toc.appendChild(a); });
+  const links = [...toc.children];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
