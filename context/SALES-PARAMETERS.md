@@ -2,7 +2,7 @@
 
 > **Purpose:** This document defines the approved services, pricing, scope boundaries, and guardrails for the EmberTribe sales team when preparing client pitches. Claude must reference this document when building any pitch materials and must NOT invent services, deliverables, or pricing outside of what is defined here.
 >
-> **Last updated:** 2026-05-08
+> **Last updated:** 2026-12-07
 
 ---
 
@@ -124,7 +124,7 @@ For clients who need content and SEO work without the local/GBP component.
 
 | Component | Approved Pricing |
 |---|---|
-| **Management fee** | Starting at $1,500/mo (scales with channel count and spend level) |
+| **Management fee** | Starting at $2,000/mo (scales with channel count and spend level) |
 | **Ad spend** | Billed at cost, passed through separately — never baked into agency fees |
 | **Channels** | Google Ads, Meta (Facebook/Instagram), LinkedIn, Amazon, Bing/Microsoft, TikTok, Snapchat, X (Twitter), Pinterest, native/programmatic, and others |
 
@@ -136,7 +136,7 @@ For clients who need content and SEO work without the local/GBP component.
 - Monthly strategy call
 
 **Scope boundaries:**
-- Management fee scales with complexity — $1,500/mo minimum, higher for multi-channel or high-spend engagements
+- Management fee scales with complexity — $2,000/mo minimum, higher for multi-channel or high-spend engagements
 - Polygon/CTV geo-fencing: separate pricing at ad spend cost + 10% management fee + $600/creative set
 
 ---
@@ -187,7 +187,7 @@ The following services may NOT be pitched by the sales team without Josh and/or 
 
 - **AI Visibility packages (1A):** Prices are fixed at the three published tiers. No discounting.
 - **Ad spend:** Always billed separately at cost. Never absorb ad spend into agency fees.
-- **Management fees:** Never drop below $1,500/mo for paid media.
+- **Management fees:** Never drop below $2,000/mo for paid media.
 
 ### ClusterMagic Sell-Price Floors
 
@@ -231,7 +231,7 @@ These are the **lowest approved prices** for ClusterMagic content. The sales tea
 Any of the following deviations from standard pricing require Josh and/or Deanna's sign-off before presenting to the client:
 
 - Discounting any AI Visibility package tier below published price
-- Dropping paid media management fee below $1,500/mo
+- Dropping paid media management fee below $2,000/mo
 - Offering a custom deliverable mix not defined in this document
 - Extending payment terms beyond net-30
 - Offering a "pilot" or "trial" period at reduced rates
@@ -363,7 +363,7 @@ When a prospect needs something outside the standard menu:
 | Local SEO + GMR 10mi (1 loc) | $4,800–$5,150 | Guaranteed maps ranking, 10-mile radius |
 | Local Service Ads (LSA) | $500 | Waived if local SEO in scope; ad spend separate |
 | SEO retainer (content + technical) | $3,000–$6,000 | For non-local SEO engagements |
-| Paid media management | $1,500+ | Scales with channels/spend, ad spend separate |
+| Paid media management | $2,000+ | Scales with channels/spend, ad spend separate |
 | Reddit seeding (standalone) | $1,400 | |
 | AmpiFire | $500 | |
 | Organic social (2 channels) | $1,500 | 16 posts/mo included |
