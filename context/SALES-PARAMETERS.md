@@ -147,7 +147,6 @@ These can be added to any package but are never pitched as standalone without a 
 
 | Service | Approved Pricing |
 |---|---|
-| **Reddit seeding (standalone)** | $1,400/mo |
 | **AmpiFire content amplification** | $500/mo |
 | **Organic social media (2 channels, 16 posts/mo)** | $1,500/mo |
 | **Ad-hoc social posts (beyond included)** | 5-pack: $375 ($75/post), 10-pack: $700 ($70/post), 20-pack: $1,200 ($60/post) |
@@ -364,7 +363,6 @@ When a prospect needs something outside the standard menu:
 | Local Service Ads (LSA) | $500 | Waived if local SEO in scope; ad spend separate |
 | SEO retainer (content + technical) | $3,000–$6,000 | For non-local SEO engagements |
 | Paid media management | $2,000+ | Scales with channels/spend, ad spend separate |
-| Reddit seeding (standalone) | $1,400 | |
 | AmpiFire | $500 | |
 | Organic social (2 channels) | $1,500 | 16 posts/mo included |
 | Email + SMS | $2,000 | Up to 6 campaigns/mo |

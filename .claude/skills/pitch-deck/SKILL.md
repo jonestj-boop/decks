@@ -189,7 +189,7 @@ Unless the user specifies otherwise, use these EmberTribe service tiers:
 | Service | Monthly Range |
 |---------|-------------|
 | SEO Content | $2,000 - $4,000 |
-| Paid Media Management | $1,500 - $3,000 |
+| Paid Media Management | $2,000 - $3,000 |
 | Technical SEO | $1,000 - $2,000 |
 | Content Strategy | $1,500 - $2,500 |
 | Full-Service Package | $5,000 - $10,000 |
