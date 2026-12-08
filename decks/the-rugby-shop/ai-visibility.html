@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rugby Shop · AI visibility check · EmberTribe</title>
+<style>
+  @font-face { font-family:"Quatro"; src:url("../fonts/Quatro_Reg.otf") format("opentype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Quatro"; src:url("../fonts/Quatro_SemiBold.otf") format("opentype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Quatro"; src:url("../fonts/Quatro_Bold.otf") format("opentype"); font-weight:700; font-display:swap; }
+  :root {
+    --et-red:#FF333C; --et-red-deep:#E62831; --et-black:#000; --et-honey:#FFB000; --et-white:#fff;
+    --client-accent:#C4301C; --client-accent-soft:#f9eae8;
+    --ink-700:#303030; --ink-500:#6b6b6b; --ink-100:#efefef; --ink-50:#f7f7f7;
+    --subtle:#f7f7f7; --border:#e7e7e7; --good:#2FC171;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Quatro","Calibri","Segoe UI",system-ui,sans-serif; color:var(--et-black); background:#fff; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 40px; }
+  .label { font-weight:700; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--et-red); margin-bottom:12px; }
+  h1 { font-weight:700; font-size:52px; line-height:1.04; letter-spacing:-0.02em; margin-bottom:16px; }
+  h2 { font-weight:700; font-size:30px; line-height:1.12; letter-spacing:-0.015em; margin-bottom:10px; }
+  h3 { font-weight:700; font-size:18px; margin-bottom:6px; }
+  p { line-height:1.55; }
+  .subtitle { font-size:17px; line-height:1.55; color:var(--ink-500); max-width:820px; }
+
+  .cover { background:var(--et-red); color:#fff; padding:72px 0 64px; position:relative; overflow:hidden; }
+  .cover::after { content:"e"; position:absolute; right:-30px; bottom:-150px; font-weight:700; font-size:520px; line-height:1; color:rgba(0,0,0,0.07); pointer-events:none; }
+  .cover .wrap { position:relative; z-index:1; }
+  .cover .label { color:var(--et-black); }
+  .cover .subtitle { color:rgba(255,255,255,0.92); }
+  .chip { display:inline-block; background:#fff; border-radius:10px; padding:9px 12px; margin-bottom:30px; }
+  .chip img { height:26px; display:block; }
+
+  section { padding:56px 0; border-bottom:1px solid var(--border); }
+  section:last-of-type { border-bottom:none; }
+
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:22px; }
+  .card { background:var(--subtle); border-left:3px solid var(--client-accent); border-radius:0 10px 10px 0; padding:16px 18px; }
+  .card h3 { font-size:15.5px; }
+  .card p { font-size:14px; color:var(--ink-700); }
+
+  .phases { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px; }
+  .phase { border:1px solid var(--border); border-radius:16px; padding:24px 22px; display:flex; flex-direction:column; }
+  .phase.now { border:2px solid var(--et-red); }
+  .phase .when { font-weight:700; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--et-red); margin-bottom:8px; }
+  .phase h3 { font-size:22px; letter-spacing:-0.01em; margin-bottom:12px; }
+  .phase ul { list-style:none; font-size:14px; line-height:1.5; flex:1; }
+  .phase li { padding-left:18px; position:relative; margin-bottom:8px; }
+  .phase li::before { content:"—"; position:absolute; left:0; color:var(--et-red); font-weight:700; }
+  .phase .cost { margin-top:14px; padding-top:14px; border-top:1px solid var(--border); font-size:13px; color:var(--ink-500); }
+  .phase .cost b { display:block; font-size:24px; color:var(--et-black); letter-spacing:-0.01em; }
+
+  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:22px; }
+  th { text-align:left; padding:10px 13px; font-weight:700; font-size:10.5px; letter-spacing:0.07em; text-transform:uppercase; color:#fff; background:var(--et-black); }
+  th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  td { padding:11px 13px; border-bottom:1px solid var(--border); vertical-align:top; }
+  tbody tr:nth-child(even) td { background:var(--ink-50); }
+  tr.tot td { background:var(--et-black) !important; color:#fff; font-weight:700; }
+  tr.tot td.hon { color:var(--et-honey); }
+  .dim { color:var(--ink-500); font-size:12.5px; }
+
+  .callout { border-left:3px solid var(--et-red); background:#fff5f5; padding:14px 18px; border-radius:0 10px 10px 0; font-size:14.5px; line-height:1.55; margin-top:22px; }
+  .callout strong { color:var(--et-red-deep); }
+
+  .weeks { margin-top:22px; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .wk { background:var(--subtle); border-top:3px solid var(--client-accent); border-radius:8px; padding:12px 12px; }
+  .wk .d { font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-500); margin-bottom:5px; font-weight:700; }
+  .wk .t { font-size:13.5px; line-height:1.45; }
+
+  footer { background:var(--et-black); color:rgba(255,255,255,0.55); font-size:12px; padding:22px 0; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; }
+  footer b { color:var(--et-red); }
+
+  @media (max-width:820px) {
+    .phases, .grid2, .weeks { grid-template-columns:1fr; }
+    h1 { font-size:38px; }
+  }
+  @media print { *{-webkit-print-color-adjust:exact;print-color-adjust:exact;} section{break-inside:avoid;} }
+
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px; }
+  .stat { border:1px solid var(--border); border-radius:16px; padding:20px 22px; }
+  .stat .v { font-weight:700; font-size:40px; letter-spacing:-0.02em; line-height:1; margin-bottom:8px; }
+  .stat .v.red { color:var(--et-red); }
+  .stat .k { font-size:14px; color:var(--ink-500); line-height:1.45; }
+  .pos { display:inline-block; font-weight:700; font-size:12px; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+  .pos.win { background:#e6f7ee; color:#18864b; }
+  .pos.mid { background:#fff4e0; color:#9a6a00; }
+  .pos.miss { background:#ffe9ea; color:var(--et-red-deep); }
+  td.who { font-size:13px; color:var(--ink-700); }
+  .mkt { font-weight:700; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-500); }
+  .bar { display:flex; align-items:center; gap:10px; }
+  .bar span.b { display:inline-block; height:10px; border-radius:5px; background:var(--ink-100); }
+  .bar span.b.trs { background:var(--et-red); }
+  ol.steps { list-style:none; counter-reset:s; margin-top:22px; }
+  ol.steps li { counter-increment:s; position:relative; padding:0 0 18px 52px; }
+  ol.steps li::before { content:counter(s); position:absolute; left:0; top:0; width:36px; height:36px; border-radius:50%; background:var(--et-black); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:15px; }
+  ol.steps h3 { font-size:17px; margin-bottom:4px; }
+  ol.steps p { font-size:14.5px; color:var(--ink-700); }
+  @media (max-width:820px) { .stats { grid-template-columns:1fr; } table { font-size:12.5px; } }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="chip"><img src="../images/embertribe-logo.svg" alt="EmberTribe"></div>
+    <div class="label">The Rugby Shop North America · AI visibility check</div>
+    <h1>ChatGPT already likes you. It just doesn't know everything you sell.</h1>
+    <p class="subtitle">We asked ChatGPT 12 questions rugby buyers actually ask, in Canada and the US, and recorded every store it named. The Rugby Shop came up more often than any other store, but only on specialist questions. On boots, youth headgear, beginner kit, custom jerseys and "rugby store in BC," other stores get the recommendation.</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="label">The short version</div>
+    <h2>Strong where you're seen as the specialist, missing everywhere else</h2>
+    <div class="stats">
+      <div class="stat"><div class="v red">5 of 12</div><div class="k">buyer questions where ChatGPT named The Rugby Shop. No other store was named more than 4 times.</div></div>
+      <div class="stat"><div class="v">3</div><div class="k">questions where you were the first store recommended: best rugby store in Canada, club training equipment, and referee gear.</div></div>
+      <div class="stat"><div class="v">0 of 5</div><div class="k">product questions (boots in Canada, boots for forwards, youth scrum caps, beginner kit, custom jerseys) where you made the top 5.</div></div>
+    </div>
+    <div class="callout"><strong>When we asked about you by name,</strong> ChatGPT described The Rugby Shop accurately: a rugby specialist run by players, coaches and referees, Rhino and Tackle Tech equipment, shipping to the US, 30-day returns. No mix-ups with the UK or Australian shops of the same name. That's a solid foundation. The gap is that buyers who don't know your name yet never get pointed to you.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">Question by question</div>
+    <h2>Who ChatGPT recommends today</h2>
+    <table>
+      <thead><tr><th>What the buyer asked</th><th>The Rugby Shop</th><th>Who ChatGPT named instead (in order)</th></tr></thead>
+      <tbody>
+        <tr><td><div class="mkt">Canada</div>Where's the best place to buy rugby gear online in Canada?</td><td><span class="pos win">#1</span></td><td class="who">You, then Prodigy Sports, Gilbert Rugby Canada, Rugby Canada Store, Decathlon</td></tr>
+        <tr><td><div class="mkt">Canada</div>Our club needs custom team kits and training equipment. Where should we order?</td><td><span class="pos win">#1 training</span><br><span class="pos miss">Not named for kits</span></td><td class="who">Kits: Scimitar, Kukri, OneTEAM, Mago 81. Training: you, Ruggers, T. Litzen</td></tr>
+        <tr><td><div class="mkt">North America</div>Where can I buy rugby referee gear (whistles, cards, kit)?</td><td><span class="pos win">#1</span></td><td class="who">You, then Rugby Imports, Ruggers, Rhino Rugby USA, Third Team</td></tr>
+        <tr><td><div class="mkt">US</div>Best place to buy tackle bags and training equipment in the US?</td><td><span class="pos mid">#3</span></td><td class="who">Rugby Imports, Rhino Rugby USA, you, Net World Sports</td></tr>
+        <tr><td><div class="mkt">Canada</div>Where can I buy rugby boots in Canada?</td><td><span class="pos mid">#6 of 6</span></td><td class="who">Gilbert Rugby Canada, Sport Chek, Team Town Sports, Ernie's Sports Experts, Macey's Sports, then you</td></tr>
+        <tr><td><div class="mkt">Canada</div>Is there a good rugby store in British Columbia?</td><td><span class="pos miss">Not named</span></td><td class="who">Hansport, Macey's Sports, Soccerwest, Sports Replay</td></tr>
+        <tr><td><div class="mkt">Canada</div>What equipment does a beginner need, and where do I buy it?</td><td><span class="pos miss">Not named</span></td><td class="who">Gilbert Rugby Canada, Sport Chek, Team Town Sports, Decathlon, Macey's Sports</td></tr>
+        <tr><td><div class="mkt">Canada</div>Best youth scrum cap, and where can I buy one?</td><td><span class="pos miss">Not named</span></td><td class="who">Gilbert Rugby Canada, Sports Replay, Advantage Rugby, Team Town Sports, Prodigy Sports</td></tr>
+        <tr><td><div class="mkt">Canada</div>Where can I order custom rugby jerseys for a team?</td><td><span class="pos miss">Not named</span></td><td class="who">TEAMCO, TeamGear Canada, Scimitar, Kukri, OneTEAM</td></tr>
+        <tr><td><div class="mkt">US</div>What's the best online rugby store in the US?</td><td><span class="pos miss">Not named</span></td><td class="who">World Rugby Shop, Rugby Now, Canterbury USA</td></tr>
+        <tr><td><div class="mkt">US</div>Best rugby boots for forwards, and where to buy them?</td><td><span class="pos miss">Not named</span></td><td class="who">Canterbury USA, World Rugby Shop, Gilbert Teamsports, Optimum</td></tr>
+        <tr><td><div class="mkt">US</div>Where can a US club order custom rugby uniforms?</td><td><span class="pos miss">Not named</span></td><td class="who">Rugby Imports, Akuma, Scimitar, Rhino Rugby USA, World Rugby Shop</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">The competition</div>
+    <h2>Who shows up most, and for what</h2>
+    <p class="subtitle">Times each store was named across the 12 questions. Most competitors win in one lane. You're already named across more lanes than anyone. The work is filling the lanes you're missing.</p>
+    <table>
+      <thead><tr><th>Store</th><th>Named</th><th>Where they win</th></tr></thead>
+      <tbody>
+        <tr><td><strong>The Rugby Shop</strong></td><td><div class="bar"><span class="b trs" style="width:100px"></span>5</div></td><td class="who">Specialist questions: best rugby store in Canada, training equipment, referee gear</td></tr>
+        <tr><td>Gilbert Rugby Canada</td><td><div class="bar"><span class="b" style="width:80px"></span>4</div></td><td class="who">Beginner kit, boots, youth headgear. Product questions in Canada</td></tr>
+        <tr><td>Rugby Imports</td><td><div class="bar"><span class="b" style="width:80px"></span>4</div></td><td class="who">US training equipment, US custom uniforms, referee gear</td></tr>
+        <tr><td>World Rugby Shop</td><td><div class="bar"><span class="b" style="width:60px"></span>3</div></td><td class="who">"Best rugby store in the US," boots, custom team orders</td></tr>
+        <tr><td>Rhino Rugby USA</td><td><div class="bar"><span class="b" style="width:60px"></span>3</div></td><td class="who">US training equipment and uniforms (a brand you carry)</td></tr>
+        <tr><td>Scimitar Sports</td><td><div class="bar"><span class="b" style="width:60px"></span>3</div></td><td class="who">Custom team kits, Canada and US</td></tr>
+        <tr><td>Macey's Sports</td><td><div class="bar"><span class="b" style="width:60px"></span>3</div></td><td class="who">BC store, beginner kit, boots</td></tr>
+        <tr><td>Team Town Sports</td><td><div class="bar"><span class="b" style="width:60px"></span>3</div></td><td class="who">Beginner kit, boots, youth headgear</td></tr>
+        <tr><td>Kukri, OneTEAM, Sport Chek, Sports Replay, Prodigy, Ruggers, Canterbury USA</td><td><div class="bar"><span class="b" style="width:40px"></span>2 each</div></td><td class="who">Custom kits (Kukri, OneTEAM), big-box and local stores (Sport Chek, Sports Replay, Prodigy), training (Ruggers), boots (Canterbury)</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Why the product questions go elsewhere:</strong> ChatGPT answers "best youth scrum cap" or "what does a beginner need" from buying guides and "best of" roundups, then names the stores those pages link to. Gilbert, Team Town and Macey's show up because they have that kind of page, or get named on one. The Rugby Shop has very little of either, so ChatGPT only sees you as "the specialist store," not as the place to buy a specific item.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">How we'd approach it</div>
+    <h2>Two levers: your own content, and other sites naming you</h2>
+    <div class="grid2">
+      <div class="card"><h3>ClusterMagic content: answer the product questions yourself</h3><p>Buying guides and rebuilt store pages for the exact questions above: boots by position, youth and beginner kit, scrum caps, referee gear, custom team kits. Each one links to the collection that sells it. This is the 94-article, 20-page plan from the roadmap. It already covers these topics, so the research is done.</p></div>
+      <div class="card"><h3>Brand mentions: get named where ChatGPT looks</h3><p>Placements in "best rugby stores in Canada," "where to buy rugby gear in BC," and "custom rugby kit suppliers" style roundups on established sites. That's the kind of page ChatGPT draws on when it builds a shortlist. Three a month, matched to the questions you're missing.</p></div>
+    </div>
+    <ol class="steps">
+      <li><h3>Canada first, US when you're ready</h3><p>Start with the Canadian questions: boots, beginner kit, youth headgear, custom jerseys, BC. Hold US-targeted pieces and US roundups until your US location and shipping are set. Demand then shows up where you can fulfill it.</p></li>
+      <li><h3>Sell what you already sell</h3><p>You offer custom team kits, but ChatGPT doesn't know it. A proper custom teamwear page plus two or three roundup mentions is the fastest gap to close, and club orders are your biggest tickets.</p></li>
+      <li><h3>Measure against this baseline</h3><p>We rerun these same 12 questions as the work goes live, so you can see question by question whether you've moved.</p></li>
+    </ol>
+    <div class="callout"><strong>On ramping faster than you can fulfill:</strong> content and mentions build over months, not overnight. Articles take a few months to rank, and mentions take 15 to 30 days to go live. Because of that lag, starting now lines the results up with your spring season and the US opening rather than ahead of them. We can also slow or pause the US work at any point.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">Pricing</div>
+    <h2>Content and brand mentions</h2>
+    <table>
+      <thead><tr><th>Service</th><th>What's included</th><th class="num">Pay up front</th><th class="num">Pay monthly</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ClusterMagic content</strong><div class="dim">114 pieces over about 3 months</div></td><td class="who">94 articles (1,200 to 2,000 words) across positions and gear, the game, training, youth and referees. 20 collection, product and home pages rebuilt. Product claims checked against your store, linked to the right collection, published to Shopify as drafts, one revision round each.</td><td class="num"><strong>$2,964</strong><div class="dim">one payment, $26 a piece</div></td><td class="num"><strong>$1,140/mo</strong><div class="dim">x 3 months, $30 a piece</div></td></tr>
+        <tr><td><strong>Brand mentions</strong><div class="dim">3 a month</div></td><td class="who">Placements on DR 30 to 60 sites with 1,000+ monthly visitors, in list and review-style posts matched to the questions above. Live in about 15 to 30 days.</td><td class="num"><strong>$6,728</strong><div class="dim">per quarter, saves $748</div></td><td class="num"><strong>$2,492/mo</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="dim" style="margin-top:12px">Both run alongside the Google and Meta management you've already agreed to. Paying up front for content saves $456. Pricing matches the growth roadmap and phased-start plan.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">How we ran this</div>
+    <p class="dim" style="font-size:13.5px;line-height:1.6;max-width:860px">Run December 8, 2026 in ChatGPT, using a fresh temporary chat for each question with memory and personalization turned off, so nothing about us or you influenced the answers. We recorded every store named and the order it was named in. AI answers vary from run to run and by location, so treat this as a snapshot, not a fixed ranking. That's also why we rerun the same questions over time instead of relying on a single check.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><b>EmberTribe</b> · Prepared for Jason Macdonald and Mitchel Sharko · December 2026</div></footer>
+</body>
+</html>
