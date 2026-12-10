@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Build Brief: AI Visibility Roadmap (Internal)</title>
+<style>
+  @font-face { font-family: "Quatro"; src: url("../../fonts/Quatro_Reg.otf") format("opentype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Quatro"; src: url("../../fonts/Quatro_SemiBold.otf") format("opentype"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Quatro"; src: url("../../fonts/Quatro_Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+  :root {
+    --et-red: #FF333C; --et-red-soft: #ffe5e6; --et-yellow: #FFB000; --et-black: #000; --et-white: #fff;
+    --et-ink-700: #303030; --et-ink-500: #6b6b6b; --et-ink-200: #DFDFDF; --et-ink-50: #f7f7f7;
+    --font-brand: "Quatro", "Calibri", "Segoe UI", system-ui, sans-serif; --ls-caps: 0.08em;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-brand); color: var(--et-ink-700); background: var(--et-white); line-height: 1.6; font-size: 16px; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 40px; border-bottom: 1px solid var(--et-ink-200); }
+  .site-header img { height: 34px; width: auto; display: block; }
+  .site-header .meta { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--et-ink-500); }
+  .hero { background: var(--et-red); color: var(--et-white); padding: 52px 40px 48px; }
+  .hero-inner, .content { max-width: 980px; margin: 0 auto; }
+  .hero .label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--et-black); margin-bottom: 10px; }
+  .hero h1 { font-size: 46px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .hero p { font-size: 18px; max-width: 760px; }
+  .toc { background: var(--et-ink-50); border-bottom: 1px solid var(--et-ink-200); padding: 12px 40px; }
+  .toc div { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .toc a { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--et-black); text-decoration: none; }
+  .toc a:hover { color: var(--et-red); }
+  .content { padding: 40px 40px 72px; }
+  section { padding-top: 36px; margin-top: 36px; border-top: 1px solid var(--et-ink-200); }
+  section:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+  .num { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--et-red); }
+  h2 { font-size: 30px; line-height: 1.15; font-weight: 700; color: var(--et-black); margin: 4px 0 12px; }
+  h3 { font-size: 19px; font-weight: 700; color: var(--et-black); margin: 22px 0 6px; }
+  p { margin-bottom: 10px; max-width: 800px; }
+  ul, ol { margin: 0 0 12px 22px; max-width: 800px; }
+  li { margin-bottom: 5px; }
+  strong { color: var(--et-black); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+  .card { border: 1px solid var(--et-ink-200); border-radius: 10px; padding: 16px 18px; }
+  .card .k { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--et-ink-500); }
+  .card .v { font-size: 20px; font-weight: 700; color: var(--et-black); line-height: 1.25; }
+  .card p { font-size: 14px; margin: 4px 0 0; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .flow span { background: var(--et-black); color: var(--et-white); font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; }
+  .flow i { font-style: normal; color: var(--et-red); font-weight: 700; }
+  .copy { border-left: 4px solid var(--et-red); background: var(--et-ink-50); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 10px 0 16px; }
+  .copy .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--et-red); margin-bottom: 4px; }
+  .copy .h { font-size: 22px; font-weight: 700; color: var(--et-black); line-height: 1.25; margin-bottom: 6px; }
+  .copy p, .copy li { font-size: 15px; }
+  .btn { display: inline-block; background: var(--et-red); color: var(--et-white); font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 6px; }
+  .note { font-size: 14px; background: #fff7e0; border: 1px solid #f3d98a; border-radius: 8px; padding: 10px 14px; margin: 10px 0 14px; max-width: 800px; }
+  .note strong { color: #6b4b00; }
+  .table-wrap { overflow-x: auto; margin: 10px 0 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--et-white); background: var(--et-black); padding: 9px 12px; }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--et-ink-200); vertical-align: top; }
+  .check { list-style: none; margin-left: 0; }
+  .check li { position: relative; padding-left: 26px; }
+  .check li::before { content: "\2610"; position: absolute; left: 0; color: var(--et-red); font-weight: 700; }
+  footer { border-top: 1px solid var(--et-ink-200); padding: 20px 40px; font-size: 12px; color: var(--et-ink-500); text-align: center; }
+  @media (max-width: 700px) {
+    .site-header, .hero, .content, .toc { padding-left: 20px; padding-right: 20px; }
+    .hero h1 { font-size: 34px; } h2 { font-size: 25px; }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <img src="../../images/embertribe-logo.svg" alt="EmberTribe">
+  <div class="meta">Internal · Page build brief · December 10, 2026</div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="label">For Josh · Offer page build</div>
+    <h1>Build brief: AI Visibility Roadmap page</h1>
+    <p>Everything you need to build offers.embertribe.com/ai-visibility-roadmap: what we're selling, how it has to stand out from what's already running on Meta, the copy section by section, design and technical specs, and what's still undecided.</p>
+  </div>
+</div>
+
+<nav class="toc"><div>
+  <a href="#job">1 The job</a><a href="#market">2 The market</a><a href="#position">3 Positioning</a><a href="#copy">4 Page copy</a><a href="#design">5 Design</a><a href="#tech">6 Technical</a><a href="#rules">7 Copy rules</a><a href="#open">8 Open items</a><a href="#done">9 Done means</a>
+</div></nav>
+
+<main class="content">
+
+<section id="job">
+  <div class="num">01</div>
+  <h2>The job</h2>
+  <div class="grid2">
+    <div class="card"><div class="k">Page</div><div class="v">offers.embertribe.com/ai-visibility-roadmap</div><p>Clone the structure of /seo-growth-roadmap. Same funnel, same section order, new copy.</p></div>
+    <div class="card"><div class="k">Product</div><div class="v">AI Visibility Roadmap, $47 (reg. $197)</div><p>Price not final. Build it so the price and deadline can be changed in one place.</p></div>
+    <div class="card"><div class="k">Goal of the page</div><div class="v">A $47 purchase plus a booked 30-minute call</div><p>The call sells the AI Visibility packages ($4,150 to $10,000 a month). The page never shows package prices.</p></div>
+    <div class="card"><div class="k">Source docs</div><div class="v"><a href="offer-brief.html">Offer brief</a> · <a href="packages.html">Packages</a></div><p>The offer brief covers fulfillment, the call and traffic. This brief is only what the page needs.</p></div>
+  </div>
+</section>
+
+<section id="market">
+  <div class="num">02</div>
+  <h2>What's already running on Meta</h2>
+  <p>Scan of Meta Ad Library, US, active ads, December 10, 2026. About 1,600 active ads match "AI visibility", 160 match "ChatGPT recommend" and 51 match "generative engine optimization". They fall into four groups:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Type</th><th>Examples</th><th>What they offer</th></tr>
+    <tr><td><strong>Free scan or report</strong> (most common)</td><td>Searchable, AutoSEO, TruLata, Lighthouse Local, PickedbyGPT (realtors), Corvane (self-storage), BluShark (law firms)</td><td>A score or "top 3 fixes" in about a minute. Searchable goes furthest: a free report on 100 buyer questions, a 30-day action plan and a consultation.</td></tr>
+    <tr><td><strong>Low-ticket product</strong></td><td>ResilientNiche $27 playbook, Latitude $69 lifetime, Updating.ai $20/mo, RankGPT trial</td><td>DIY playbooks or automated tools. Several lean on bold claims or guarantees.</td></tr>
+    <tr><td><strong>Done-for-you agency</strong></td><td>Seenai, fishbat, Dblspc, SiteStakes, BabyLoveGrowth</td><td>Retainers built on content volume, backlinks or PR. Seenai guarantees AI names you in 90 days and pulls up ChatGPT live on the sales call.</td></tr>
+    <tr><td><strong>Software</strong></td><td>Ahrefs, Semrush, Kadriva, Adaptify</td><td>Tracking dashboards and agency white-label tools.</td></tr>
+  </table></div>
+  <p><strong>What this means for the page:</strong></p>
+  <ul>
+    <li><strong>Free AI checks are everywhere.</strong> A $47 page has to show in the first screen why this is worth paying for: a person checks your answers, with screenshots across three AI tools, plus a paid test plan and a senior strategist.</li>
+    <li><strong>Nobody pairs paid ads with owned visibility.</strong> "Find out what converts with paid, then own it" is ours alone. Lead with it.</li>
+    <li><strong>Buyers are being told agencies just renamed SEO "AI SEO".</strong> At least one ad attacks $2,000/month "AI SEO" retainers by name. Showing a buyer their own answers, with screenshots, is the answer to that.</li>
+    <li><strong>Guarantees are common.</strong> We don't promise AI will name anyone. Say so plainly. It reads as more honest next to "guaranteed in 90 days".</li>
+  </ul>
+</section>
+
+<section id="position">
+  <div class="num">03</div>
+  <h2>Positioning in one line</h2>
+  <div class="copy"><div class="h">Not a score from a scanner. A person checks what AI says about you, then hands you a plan to rent what converts now and own it over time.</div></div>
+  <p>Every section should support one of three points: <strong>real answers</strong> (screenshots, not a score), <strong>rent then own</strong> (paid test plus content and mentions), and <strong>a strategist</strong> (a 30-minute call, not a PDF).</p>
+</section>
+
+<section id="copy">
+  <div class="num">04</div>
+  <h2>Page copy, section by section</h2>
+  <p>Order follows /seo-growth-roadmap, with one new section (5). Bracketed items need a real value before launch.</p>
+
+  <h3>1. Top banner</h3>
+  <div class="copy"><p>Launch price: $47 through [date] (reg. $197) · [X] of [Y] roadmaps left this round</p></div>
+  <p>Show the slot count only if fulfillment actually caps it.</p>
+
+  <h3>2. Hero</h3>
+  <div class="copy">
+    <div class="tag">H1</div><div class="h">When buyers ask AI, does it name you?</div>
+    <div class="tag">Subhead</div>
+    <p>Not a score from a scanner. We ask ChatGPT, Perplexity and Google's AI Overviews the questions your buyers ask, screenshot every answer, and give you the plan: paid tests to find what converts now, and content and mentions to own it.</p>
+    <p>$47 through [date] (reg. $197) · delivered in 48 business hours · 1:1 strategist call included</p>
+    <span class="btn">Get Your AI Visibility Roadmap $47 →</span>
+  </div>
+  <p>Hero visual: a real-looking AI answer card naming three competitors, with a red "You're not here" marker. Use a fictional category and brand names.</p>
+
+  <h3>3. Proof strip</h3>
+  <div class="copy"><p>[Stat 1] · [Stat 2] · [Stat 3]</p></div>
+  <p>Only approved, sourced stats from the CRM case studies. If there aren't three, cut the strip.</p>
+
+  <h3>4. The problem</h3>
+  <div class="copy">
+    <div class="tag">H2</div><div class="h">Your buyers stopped scrolling. They started asking.</div>
+    <p>More buyers now ask an AI tool for a recommendation before they see a single search result. The answer names a few brands. If you're not one of them, you never got a chance to compete.</p>
+    <p>Most brands have never checked. Their SEO reports show where they rank on Google, not whether ChatGPT recommends them, which competitors it names instead, or which sites it's pulling those answers from.</p>
+  </div>
+
+  <h3>5. Why this isn't another free AI score (new)</h3>
+  <div class="copy">
+    <div class="tag">H2</div><div class="h">A score tells you there's a problem. This tells you what to do about it.</div>
+    <div class="table-wrap"><table>
+      <tr><th></th><th>Free AI visibility checkers</th><th>AI Visibility Roadmap</th></tr>
+      <tr><td>Who checks</td><td>An automated scan</td><td>A strategist, across ChatGPT, Perplexity and Google AI Overviews</td></tr>
+      <tr><td>What you get</td><td>A score out of 100</td><td>Screenshots of the real answers, who's named instead of you, and the sites those answers cite</td></tr>
+      <tr><td>The plan</td><td>Generic tips</td><td>A paid test plan plus a 3-month content and mentions plan</td></tr>
+      <tr><td>Next step</td><td>An upgrade prompt</td><td>A 30-minute call with a senior strategist</td></tr>
+    </table></div>
+  </div>
+  <p>Don't name any competitor on the page.</p>
+
+  <h3>6. What you'll receive (4 cards)</h3>
+  <div class="copy">
+    <div class="tag">H2</div><div class="h">What you'll receive</div>
+    <p><strong>AI Answer Audit.</strong> [20] buyer questions run in ChatGPT, Perplexity and Google AI Overviews. For each one: are you named, who's named instead, and which sites the answer cites. Screenshots included.</p>
+    <p><strong>Rent plan: paid search and Meta test.</strong> The first keywords and audiences to test, a starting budget, and the numbers that tell us to keep or cut each test.</p>
+    <p><strong>Own plan: content and mentions.</strong> A 3-month plan of articles mapped to the questions you're missing from, plus the kinds of lists, reviews and comparisons you need to appear in.</p>
+    <p><strong>AI Visibility Consultation.</strong> 30 minutes, 1:1 with a senior strategist: every finding, the reasoning behind it, and a recommendation sized to your budget.</p>
+  </div>
+  <p>Show a sample audit page using a fictional brand and a current date.</p>
+
+  <h3>7. Proof</h3>
+  <div class="copy"><div class="tag">H2</div><div class="h">Proof, not promises</div><p>[One approved case: before and after AI answers, with screenshots, plus a traffic or revenue result if we have it.]</p></div>
+  <p>Do not launch this section with a placeholder.</p>
+
+  <h3>8. How it works</h3>
+  <div class="copy">
+    <div class="h">From purchase to walkthrough in 4 steps</div>
+    <ol>
+      <li><strong>Secure your spot.</strong> $47 through [date]. We cap each round so every roadmap ships in 48 business hours.</li>
+      <li><strong>5-minute onboarding.</strong> Your site, your top competitors and the questions your buyers ask. Book your call.</li>
+      <li><strong>We build your roadmap.</strong> We run your buyer questions across the AI tools, map who's winning and why, and build the rent and own plan.</li>
+      <li><strong>Strategist call.</strong> 30 minutes to walk through it, set priorities and answer questions.</li>
+    </ol>
+  </div>
+
+  <h3>9. Pricing</h3>
+  <div class="copy">
+    <div class="tag">H2</div><div class="h">$47 through [date]. One payment. That's it.</div>
+    <p>Card: AI Visibility Roadmap · <s>$197</s> $47</p>
+    <ul>
+      <li>AI Answer Audit across ChatGPT, Perplexity and Google AI Overviews, with screenshots</li>
+      <li>Paid search and Meta test plan</li>
+      <li>3-month content and mentions plan</li>
+      <li>30-minute strategist call</li>
+      <li>Delivered within 48 business hours of onboarding</li>
+    </ul>
+    <p>If your roadmap doesn't give you anything useful, we refund the $47. No forms.</p>
+  </div>
+
+  <h3>10. Checkout</h3>
+  <div class="copy"><div class="h">Book your roadmap.</div><p>A short, secure checkout. Onboarding comes on the next page.</p></div>
+
+  <h3>11. FAQ</h3>
+  <div class="copy">
+    <p><strong>There are free AI visibility checkers. Why pay $47?</strong> A free checker gives you a score. This gives you the actual answers, screenshotted, the competitors and sources behind them, a plan to change them, and a strategist to walk you through it.</p>
+    <p><strong>Which AI tools do you check?</strong> ChatGPT, Perplexity and Google's AI Overviews, using the questions your buyers actually ask.</p>
+    <p><strong>Can you guarantee AI will recommend us?</strong> No, and be careful with anyone who does. Nobody controls what AI tools say. We show you what those answers are built from and the plan to show up in more of them.</p>
+    <p><strong>What if AI already recommends us?</strong> Then the roadmap shows where you're strong, where competitors are closing in, and which questions you're still missing.</p>
+    <p><strong>Do I need ad accounts set up?</strong> No. The paid test plan works either way.</p>
+    <p><strong>How is this different from the SEO Growth Roadmap?</strong> The SEO roadmap is about Google rankings and organic traffic. This one is about whether AI tools recommend you, plus a paid test to find what converts. If both fit, the strategist will say so.</p>
+    <p><strong>What happens after the call?</strong> If it's a fit, we recommend a plan sized to your budget. If not, you keep the roadmap.</p>
+    <p><strong>What's the refund policy?</strong> If the roadmap gives you nothing useful, we refund the $47 within 5 business days.</p>
+  </div>
+
+  <h3>12. Final CTA</h3>
+  <div class="copy"><div class="h">Find out if AI is recommending you.</div><p>$47 through [date] (reg. $197). Delivered in 48 business hours, with a strategist on the call.</p><span class="btn">Get Your AI Visibility Roadmap $47 →</span></div>
+</section>
+
+<section id="design">
+  <div class="num">05</div>
+  <h2>Design</h2>
+  <ul>
+    <li><strong>Match /seo-growth-roadmap</strong> so the two read as a family: same layout system, sticky banner, card styles and checkout block.</li>
+    <li><strong>Brand:</strong> embertribe-design tokens. Candy Apple Red #FF333C, black and white, Quatro. Honey Yellow only as a small accent.</li>
+    <li><strong>Visual idea that carries the page:</strong> AI answer cards. A chat-style answer naming competitors, with the visitor's slot empty. Use it in the hero, the comparison section and the sample audit.</li>
+    <li><strong>Sample audit:</strong> fictional brand, current month. The SEO page's sample still says April 2026; worth fixing there too.</li>
+    <li><strong>Mobile first:</strong> most Meta traffic lands on phones. The comparison table must stack or scroll inside its box, never widen the page.</li>
+  </ul>
+</section>
+
+<section id="tech">
+  <div class="num">06</div>
+  <h2>Technical</h2>
+  <ul>
+    <li><strong>Checkout:</strong> Stripe product at $47, embedded the same way as the SEO page.</li>
+    <li><strong>Anchors:</strong> one ID for every buy button. The SEO page links to both #order and #order-form; fix it there too.</li>
+    <li><strong>Price and deadline:</strong> set once and reused everywhere they appear (banner, hero, pricing, FAQ, final CTA), so changing the price is one edit.</li>
+    <li><strong>Thank-you page:</strong> the onboarding form, then call booking at least 3 business days out. Fields are in section 4 of the <a href="offer-brief.html#onboarding">offer brief</a>.</li>
+    <li><strong>Tracking:</strong> page view, checkout started, purchase, onboarding complete and call booked. Purchase goes to Meta CAPI and Google Ads. Later, package signed as an offline conversion.</li>
+    <li><strong>Cross-link:</strong> one line on each roadmap page pointing to the other.</li>
+    <li><strong>Meta:</strong> title "AI Visibility Roadmap · EmberTribe", plus a meta description and a share image built from the hero answer card.</li>
+  </ul>
+</section>
+
+<section id="rules">
+  <div class="num">07</div>
+  <h2>Copy rules</h2>
+  <ul>
+    <li>No guarantee that AI will name the client, and no ranking promises.</li>
+    <li>Every number has a source we can show. No "0 penalties" style claims.</li>
+    <li>No vendor or tool names, and no competitor names.</li>
+    <li>No em dashes. Sentence case headings. Second person.</li>
+    <li>Run QA on the finished page before it goes live.</li>
+  </ul>
+</section>
+
+<section id="open">
+  <div class="num">08</div>
+  <h2>Still open (TJ deciding)</h2>
+  <ol>
+    <li><strong>Price.</strong> $47 is the draft. Given how many free checks are running, a free version that qualifies on budget is the alternative. Build so either works.</li>
+    <li><strong>Deadline date and slot cap.</strong></li>
+    <li><strong>Proof.</strong> Which approved case studies and stats go on the page.</li>
+    <li><strong>Question count.</strong> 20 across 3 AI tools is the draft; fulfillment confirms.</li>
+    <li><strong>$47 credit toward month one</strong> if they sign within 14 days. If yes, add a line to the FAQ.</li>
+  </ol>
+</section>
+
+<section id="done">
+  <div class="num">09</div>
+  <h2>Done means</h2>
+  <ul class="check">
+    <li>Page live at /ai-visibility-roadmap with all bracketed items filled</li>
+    <li>Test purchase goes through Stripe, lands on onboarding, books a call</li>
+    <li>All tracking events fire and show up in Meta and Google</li>
+    <li>Works on a phone with no sideways scrolling</li>
+    <li>Cross-link live on both roadmap pages</li>
+    <li>QA pass on the copy, then TJ sign-off</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>EmberTribe · Internal page build brief · Questions to TJ</footer>
+</body>
+</html>
